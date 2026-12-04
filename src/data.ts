@@ -1790,10 +1790,10 @@ export const procedures = [
         `Xeomin® is our wrinkle relaxer, a Botox® alternative for frown lines, forehead lines, and crow's feet. ${formatUsdShort(25000)} cash per credit block (${cardPriceLabel(25000)} card).`,
     },
     description:
-      "Xeomin® (incobotulinumtoxinA) is the clinic's wrinkle relaxer and a Botox® alternative. It is a botulinum toxin type A injectable used to soften dynamic expression lines in areas such as forehead lines, frown lines, crow's feet, lip flip zones, bunny lines, and selected lower-face movement patterns. Williamsburg Med Spa does not offer Botox® brand. Xeomin treatment is planned around muscle movement, facial balance, and realistic follow-up timing so results look refreshed rather than frozen.",
+      "Xeomin® (incobotulinumtoxinA) is the clinic's wrinkle relaxer and a Botox® alternative. It is a botulinum toxin type A injectable approved to temporarily soften moderate to severe forehead lines, frown lines, and crow's feet in adults. Lip flip zones, bunny lines, and lower-face areas are off-label uses discussed at a consultation. Williamsburg Med Spa does not offer Botox® brand. Xeomin treatment is planned around muscle movement, facial balance, and realistic follow-up timing so results look refreshed rather than frozen.",
     headline: "Xeomin injections planned for subtle, natural-looking movement.",
     subline:
-      "Xeomin is FDA-approved to temporarily improve frown lines, forehead lines, and crow's feet. Other areas, such as a lip flip or bunny lines, are off-label and planned at a consultation.",
+      "Xeomin is FDA-approved for adults to temporarily improve the look of moderate to severe frown lines, forehead lines, and crow's feet. Other areas, such as a lip flip or bunny lines, are off-label and planned at a consultation.",
     image: "/procedure/xeomin-brow-expression-closeup.webp",
     price: `${formatUsdShort(25000)} credit blocks · ${cashCardLabel(25000)}`,
     // programmatic SEO copy
@@ -1812,7 +1812,7 @@ export const procedures = [
         emoji: "🛡",
         benefit: "Planned Around Your Movement",
         description:
-          "Jenny maps the muscles behind each line and doses conservatively, so you keep the expression you want.",
+          "Jenny maps the muscles behind each line and talks through how much movement you want to keep.",
       },
       {
         emoji: "⏳",
