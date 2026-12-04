@@ -309,3 +309,14 @@ test("PRP Face Lift and hyperhidrosis hub FAQs carry the boxed-warning seek-help
   const xeomin = procedures.find((procedure) => procedure.slug === "xeomin");
   assert.equal(xeomin?.ailments?.some((ailment) => /migraine/i.test(ailment.title)), false, "migraine is not a XEOMIN indication");
 });
+
+test("Xeomin and sweating GBP posts carry the full boxed-warning line, and no safety copy calls the risks rare (#199)", async () => {
+  const { GBP_POSTS } = await import("../config/gbp-posts");
+  for (const slug of ["why-we-use-xeomin", "hyperhidrosis-treatment"]) {
+    const post = GBP_POSTS.find((item: { slug: string }) => item.slug === slug);
+    assert.ok(post, slug);
+    assert.ok(post.body.includes(XEOMIN_SEEK_HELP), `${slug} is missing the seek-help line`);
+  }
+  assert.doesNotMatch(XEOMIN_SIDE_EFFECTS, /\brare\b/i);
+  for (const post of GBP_POSTS) assert.doesNotMatch(post.body, /rare but serious|side effects are mild/i, post.slug);
+});

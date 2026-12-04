@@ -1790,10 +1790,10 @@ export const procedures = [
         `Xeomin® is our wrinkle relaxer, a Botox® alternative for frown lines, forehead lines, and crow's feet. ${formatUsdShort(25000)} cash per credit block (${cardPriceLabel(25000)} card).`,
     },
     description:
-      "Xeomin® (incobotulinumtoxinA) is the clinic's wrinkle relaxer and a Botox® alternative. It is a botulinum toxin type A injectable approved to temporarily soften moderate to severe forehead lines, frown lines, and crow's feet in adults. Lip flip zones, bunny lines, and lower-face areas are off-label uses discussed at a consultation. Williamsburg Med Spa does not offer Botox® brand. Xeomin treatment is planned around muscle movement, facial balance, and realistic follow-up timing so results look refreshed rather than frozen.",
+      "Xeomin® (incobotulinumtoxinA) is the clinic's wrinkle relaxer and a Botox® alternative. It is a botulinum toxin type A injectable approved to temporarily soften moderate to severe forehead lines, frown lines, and crow's feet in adults. Lip flip zones, bunny lines, and lower-face areas are off-label uses; Jenny reviews whether they fit you at a consultation. Williamsburg Med Spa does not offer Botox® brand. Xeomin treatment is planned around muscle movement, facial balance, and realistic follow-up timing so results look refreshed rather than frozen.",
     headline: "Xeomin injections planned for subtle, natural-looking movement.",
     subline:
-      "Xeomin is FDA-approved for adults to temporarily improve the look of moderate to severe frown lines, forehead lines, and crow's feet. Other areas, such as a lip flip or bunny lines, are off-label and planned at a consultation.",
+      "Xeomin is FDA-approved for adults to temporarily improve the look of moderate to severe frown lines, forehead lines, and crow's feet. Other areas, such as a lip flip or bunny lines, are off-label; Jenny reviews whether they fit you at a consultation.",
     image: "/procedure/xeomin-brow-expression-closeup.webp",
     price: `${formatUsdShort(25000)} credit blocks · ${cashCardLabel(25000)}`,
     // programmatic SEO copy
@@ -1821,7 +1821,7 @@ export const procedures = [
       },
       {
         emoji: "💉",
-        benefit: "No Downtime",
+        benefit: "No Surgical Downtime",
         description:
           "Most people return to their usual day after treatment. Jenny reviews aftercare and warning signs before you leave.",
       },
@@ -2038,7 +2038,7 @@ export const procedures = [
     ailments: [
       {
         title: "Underarm Sweating",
-        description: "Reduce underarm sweat concerns that interfere with social and professional settings.",
+        description: "Discuss treatment for underarm sweating when it affects social or work settings.",
         blog_post_title: "How Xeomin Can Reduce Underarm Sweating",
         blog_post_slug: "how-xeomin-can-reduce-underarm-sweating",
         slug: "underarm-sweating",
@@ -2071,7 +2071,7 @@ export const procedures = [
       },
       {
         title: "Scalp (Scalp Hyperhidrosis)",
-        description: "Control excessive sweating in the scalp area for a more comfortable experience.",
+        description: "Discuss treatment for scalp sweating when it affects your hair, comfort, or day.",
         blog_post_title: "Tackle Scalp Sweating with Xeomin",
         blog_post_slug: "tackle-scalp-sweating-with-xeomin",
         slug: "scalp-hyperhidrosis",
@@ -2079,7 +2079,7 @@ export const procedures = [
       },
       {
         title: "Groin (Inguinal Hyperhidrosis)",
-        description: "Reduce unwanted moisture and discomfort in the groin area.",
+        description: "Discuss treatment for groin sweating when moisture causes discomfort.",
         blog_post_title: "Reduce Groin Sweating with Xeomin",
         blog_post_slug: "reduce-groin-sweating-with-xeomin",
         slug: "groin-hyperhidrosis",
@@ -2087,7 +2087,7 @@ export const procedures = [
       },
       {
         title: "Back (Dorsal Hyperhidrosis)",
-        description: "Reduce excessive back sweating when it affects clothing, comfort, or daily confidence.",
+        description: "Discuss treatment for back sweating when it affects clothing, comfort, or daily confidence.",
         blog_post_title: "Reduce Back Sweating with Xeomin",
         blog_post_slug: "reduce-back-sweating-with-xeomin",
         slug: "back-hyperhidrosis",
