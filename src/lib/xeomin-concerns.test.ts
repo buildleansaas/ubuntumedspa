@@ -295,7 +295,7 @@ test("Xeomin label safety copy: both toxin pages name the most common side effec
   ] as const) {
     const answer = procedures.find((procedure) => procedure.slug === slug)?.faqs.find((faq) => faq.question === question)?.answer ?? "";
     assert.match(answer, /bruising at the injection site is the most common side effect for upper facial lines/, slug);
-    assert.match(answer, /Get medical help right away if you have trouble swallowing, speaking, or breathing/, slug);
+    assert.match(answer, /Get medical help right away if you have trouble swallowing, speaking, or breathing after treatment\. These problems can happen hours to weeks after an injection\./, slug);
     assert.doesNotMatch(answer, /side effects are mild/i, slug);
   }
 });

@@ -1777,7 +1777,7 @@ export const procedures = [
       {
         question: "What side effects are possible?",
         answer:
-          "Common side effects can include temporary redness, swelling, tenderness, or bruising at the injection site. On the Xeomin® label, bruising at the injection site is the most common side effect for upper facial lines. Get medical help right away if you have trouble swallowing, speaking, or breathing after treatment. Your consultation includes a review of risks, contraindications, and warning signs.",
+          "Common side effects can include temporary redness, swelling, tenderness, or bruising at the injection site. On the Xeomin® label, bruising at the injection site is the most common side effect for upper facial lines. Get medical help right away if you have trouble swallowing, speaking, or breathing after treatment. These problems can happen hours to weeks after an injection. Your consultation includes a review of risks, contraindications, and warning signs.",
       },
     ],
   },
@@ -1983,7 +1983,7 @@ export const procedures = [
       {
         question: "Are there any side effects?",
         answer:
-          "Common side effects can include temporary redness, swelling, tenderness, or bruising at the injection site. On the Xeomin® label, bruising at the injection site is the most common side effect for upper facial lines. Get medical help right away if you have trouble swallowing, speaking, or breathing after treatment. Your consultation includes a review of risks, contraindications, and warning signs.",
+          "Common side effects can include temporary redness, swelling, tenderness, or bruising at the injection site. On the Xeomin® label, bruising at the injection site is the most common side effect for upper facial lines. Get medical help right away if you have trouble swallowing, speaking, or breathing after treatment. These problems can happen hours to weeks after an injection. Your consultation includes a review of risks, contraindications, and warning signs.",
       },
     ],
   },

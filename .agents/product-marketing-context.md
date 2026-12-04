@@ -2,7 +2,7 @@
 
 *Last updated: 2026-05-08*
 
-> **Update 2026-12-04 (PR #198):** PR #188 (2026-11-20) was wrong. Austin confirmed: "she only offers xeomin as a botox alternative. we need to be truthful about that." The site carried that wrong copy from 2026-11-20 to 2026-12-04; treat search and ranking reads in that window as confounded. Never reapply #188.
+> **Update 2026-12-04 (PR #198):** PR #188 (2026-11-20) was wrong. Austin confirmed: "she only offers xeomin as a botox alternative. we need to be truthful about that." The site carried that wrong copy from 2026-11-20 to 2026-12-04; treat search and ranking reads in that window as confounded. Never reapply #188. #188 also sold online credit blocks under that name in the same window; any buyer is handled by Austin and Jenny (refund or Xeomin credit).
 
 ## Product Overview
 **One-liner:** Williamsburg Med Spa is a Williamsburg, VA medical spa offering calm, medically grounded aesthetic, regenerative, intimate wellness, and medical ear piercing services with Jenny Brady, MSN, RN, CPNP, PMHS.
