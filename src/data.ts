@@ -1793,7 +1793,7 @@ export const procedures = [
       "Xeomin® (incobotulinumtoxinA) is the clinic's wrinkle relaxer and a Botox® alternative. It is a botulinum toxin type A injectable used to soften dynamic expression lines in areas such as forehead lines, frown lines, crow's feet, lip flip zones, bunny lines, and selected lower-face movement patterns. Williamsburg Med Spa does not offer Botox® brand. Xeomin treatment is planned around muscle movement, facial balance, and realistic follow-up timing so results look refreshed rather than frozen.",
     headline: "Xeomin injections planned for subtle, natural-looking movement.",
     subline:
-      "Xeomin can treat forehead lines, frown lines, crow's feet, lip flip concerns, bunny lines, and select lower-face areas with a conservative dosing approach.",
+      "Xeomin is FDA-approved to temporarily improve frown lines, forehead lines, and crow's feet. Other areas, such as a lip flip or bunny lines, are off-label and planned at a consultation.",
     image: "/procedure/xeomin-brow-expression-closeup.webp",
     price: `${formatUsdShort(25000)} credit blocks · ${cashCardLabel(25000)}`,
     // programmatic SEO copy
@@ -1806,13 +1806,13 @@ export const procedures = [
         emoji: "🌟",
         benefit: "Wrinkle Reduction",
         description:
-          "Xeomin effectively reduces the appearance of fine lines and wrinkles, especially in the forehead region.",
+          "Xeomin temporarily softens the look of moderate to severe frown lines, forehead lines, and crow's feet.",
       },
       {
         emoji: "🛡",
-        benefit: "Prevents New Wrinkle Formation",
+        benefit: "Planned Around Your Movement",
         description:
-          "Regular Xeomin treatments can prevent the formation of new wrinkles by limiting muscle contractions.",
+          "Jenny maps the muscles behind each line and doses conservatively, so you keep the expression you want.",
       },
       {
         emoji: "⏳",
@@ -1823,7 +1823,7 @@ export const procedures = [
         emoji: "💉",
         benefit: "No Downtime",
         description:
-          "Post-treatment, patients can immediately return to their daily activities with no necessary recovery period.",
+          "Most people return to their usual day after treatment. Jenny reviews aftercare and warning signs before you leave.",
       },
     ],
     ailmentsHeadline:
@@ -2055,7 +2055,7 @@ export const procedures = [
       {
         title: "Sweaty Feet",
         description:
-          "Take confident steps without worrying about foot odor or moisture. Enjoy comfortable, drier feet.",
+          "Discuss treatment for sweaty feet when moisture affects your shoes, workouts, or comfort.",
         blog_post_title: "How to Get Rid of Sweaty Feet with Xeomin",
         blog_post_slug: "how-to-get-rid-of-sweaty-feet-with-xeomin",
         slug: "sweaty-feet",

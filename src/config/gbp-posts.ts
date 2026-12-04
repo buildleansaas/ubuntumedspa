@@ -174,10 +174,9 @@ export const GBP_POSTS: GbpPost[] = [
     body: paragraphs(
       `Many people in Williamsburg, VA search for Botox® first. At Williamsburg Med Spa we use Xeomin®, and we do not offer Botox® brand, so here is how Xeomin® compares with Botox®.`,
       `Both are prescription botulinum toxin type A treatments. In cosmetic care, both temporarily reduce activity in selected muscles, which can soften lines from repeated expression such as frown lines, forehead lines, and crow's feet.`,
-      `Xeomin® (incobotulinumtoxinA) is different from Botox® (onabotulinumtoxinA). They are manufactured differently and their dose units are not interchangeable, so compare quotes on the full treatment plan, not a unit price.`,
-      `Timing is similar for many patients: change often shows within several days, with a fuller effect around two weeks, and smoothing commonly lasts about 3 to 4 months. Individual response, area, and dosing can change that.`,
-      `A natural look comes from careful muscle mapping, balanced dosing, and a clear talk about how much movement you want to keep.`,
-      `Temporary side effects can include redness, bruising, tenderness, or swelling at injection sites. On the Xeomin® label, bruising at the injection site is the most common side effect for upper facial lines. Rare but serious risks should be discussed directly with your provider before treatment. At Williamsburg Med Spa, ${JENNY} reviews your history, prior response, and goals before planning treatment.`,
+      `Xeomin® (incobotulinumtoxinA) is different from Botox® (onabotulinumtoxinA). Their dose units are not interchangeable, so compare quotes on the full plan, not a unit price.`,
+      `Timing is similar for many patients: change often shows within several days, with a fuller effect around two weeks, and smoothing commonly lasts about 3 to 4 months.`,
+      `Temporary side effects can include redness, bruising, tenderness, or swelling at injection sites. On the Xeomin® label, bruising at the injection site is the most common side effect for upper facial lines. Serious risks should be discussed directly with your provider before treatment. Get medical help right away if you have trouble swallowing, speaking, or breathing after treatment. These problems can happen hours to weeks after an injection.`,
       `Our Xeomin® vs Botox® guide has the details. Tap Learn more to read it.`
     ),
     cta: "LEARN_MORE",
@@ -237,7 +236,7 @@ export const GBP_POSTS: GbpPost[] = [
       `If excessive sweating affects your clothing choices, handshakes, workouts, or work days, hyperhidrosis treatment is worth a conversation at Williamsburg Med Spa in Williamsburg, VA.`,
       `Hyperhidrosis treatment uses localized injections to reduce excessive sweating in targeted areas. Underarms, palms, and feet are the most common places patients ask about, and the face, scalp, back, and other localized zones can also be discussed.`,
       `Planning starts with the area that disrupts your day the most, whether that is visible sweat marks, clammy hands, damp shoes, or facial sweating that topical antiperspirants have not controlled well. ${JENNY}, maps the highest-impact area, reviews your candidacy and health history, and plans localized treatment there.`,
-      `The effect builds over days and is temporary, so Jenny also reviews expected timing and when a maintenance visit may make sense for your sweating pattern. Temporary injection-site tenderness, bruising, or localized weakness can happen, and Jenny reviews your medical history and risk profile before recommending care. Get medical help right away if you have trouble swallowing, speaking, or breathing after treatment.`,
+      `The effect builds over days and is temporary, so Jenny also reviews expected timing and when a maintenance visit may make sense for your sweating pattern. Temporary injection-site tenderness, bruising, or localized weakness can happen, and Jenny reviews your medical history and risk profile before recommending care. Get medical help right away if you have trouble swallowing, speaking, or breathing after treatment. These problems can happen hours to weeks after an injection.`,
       `Hyperhidrosis treatment starts at ${hyperhidrosis.cash} in cash, or ${hyperhidrosis.card} online or by card.`,
       `Tap Book to request a hyperhidrosis visit.`
     ),

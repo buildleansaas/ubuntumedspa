@@ -300,7 +300,7 @@ test("Xeomin label safety copy: both toxin pages name the most common side effec
   }
 });
 
-test("every page whose treatment includes Xeomin carries the boxed-warning seek-help line (#199)", () => {
+test("PRP Face Lift and hyperhidrosis hub FAQs carry the boxed-warning seek-help line; no migraine claim (#199)", () => {
   for (const slug of ["prp-face-lift", "hyperhidrosis-treatment"]) {
     const answer = procedures.find((procedure) => procedure.slug === slug)?.faqs.find((faq) => faq.question === "Are there any side effects?")?.answer ?? "";
     assert.match(answer, /Get medical help right away if you have trouble swallowing, speaking, or breathing after treatment\. These problems can happen hours to weeks after an injection\./, slug);
