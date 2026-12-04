@@ -1073,10 +1073,41 @@ if (botoxParty && readSnippet(botoxParty.html).title.startsWith("Botox Parties i
 if (botoxParty && !/href=["']\/procedures\/xeomin["']/.test(botoxParty.body)) {
   fail("wrinkle relaxer party page does not link to the Xeomin owner");
 }
-// PR #198 (2026-12-04): the clinic uses only Xeomin. No served page may say it offers Botox® (#188 did, 2026-11-20 to 12-04).
-const FALSE_BOTOX_OFFER = /\bwe offer (?:both|botox)|(?<!\bnot |\byou |\bdo |\bdoes )\boffers? botox(?!®? brand|®?\?)|botox® and xeomin®,? priced|botox and xeomin,? priced|priced the same/i;
+// PR #198 (2026-12-04): the clinic uses only Xeomin. No sitemap page's visible text may say it offers Botox®
+// (#188 did, 2026-11-20 to 12-04). Source files are covered more fully by src/lib/botox-honesty.test.ts.
+const BOTOX_OFFER_PATTERNS = [
+  /\b(?:offer(?:s|ing)?|provide[sd]?|providing|carr(?:y|ies)|sell(?:s|ing)?)\s+(?:(?:xeomin|dysport)\s*®?\s*(?:and|&|or)\s+)?botox/i,
+  /\bbotox\s*®?\s*(?:and|&)\s*xeomin\s*®?,?\s*(?:priced the same|(?:at )?the same price|same price)/i,
+  /\bbotox\s*®?\s*(?:is|are)\s+(?:now\s+)?available\b/i,
+];
+const isDenialOrQuestion = (sentence) => /\b(?:not|never|no longer)\b|n['’]t\b/i.test(sentence) || /\?\s*$/.test(sentence);
+const findFalseBotoxOffer = (text) =>
+  text
+    .split(/(?<=[.!?])\s+/)
+    .filter((sentence) => BOTOX_OFFER_PATTERNS.some((pattern) => pattern.test(sentence)) && !isDenialOrQuestion(sentence));
+for (const fixture of [
+  "We offer Botox® and Xeomin®, priced the same.",
+  "We do offer Botox®.",
+  "We offer Xeomin® and Botox® in Williamsburg.",
+  "Now offering Botox for the holidays.",
+  "Botox is available at Williamsburg Med Spa.",
+  "Botox and Xeomin at the same price.",
+]) {
+  if (!findFalseBotoxOffer(fixture).length) fail(`Botox-offer check misses: ${fixture}`);
+}
+for (const allowed of [
+  "Williamsburg Med Spa does not offer Botox® brand.",
+  "We don't offer Botox.",
+  "Do you offer Botox ® ?",
+  "Does Williamsburg Med Spa offer Botox?",
+  "We offer both cash and card prices.",
+  "We use Xeomin®, a wrinkle relaxer in the same category as Botox®.",
+]) {
+  if (findFalseBotoxOffer(allowed).length) fail(`Botox-offer check flags honest copy: ${allowed}`);
+}
 for (const page of pages) {
-  if (FALSE_BOTOX_OFFER.test(getVisibleText(page.html))) fail(`${normalizePath(page.canonicalUrl)} says the clinic offers Botox`);
+  const hits = findFalseBotoxOffer(getVisibleText(page.html));
+  if (hits.length) fail(`${normalizePath(page.canonicalUrl)} says the clinic offers Botox: ${JSON.stringify(hits[0].slice(0, 120))}`);
 }
 if (botoxParty && /free Botox|Botox party/i.test(getVisibleText(botoxParty.html))) {
   fail("wrinkle relaxer party page still offers Botox");
