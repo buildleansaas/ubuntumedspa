@@ -1416,7 +1416,7 @@ export const procedures = [
       {
         question: "Are there any side effects?",
         answer:
-          "Common side effects are mild and can include temporary redness, swelling, or bruising at the injection sites. Serious side effects are rare.",
+          "Common side effects can include temporary redness, swelling, tenderness, or bruising at the injection sites. On the Xeomin® label, bruising at the injection site is the most common side effect for upper facial lines. Get medical help right away if you have trouble swallowing, speaking, or breathing after treatment. These problems can happen hours to weeks after an injection. Your consultation includes a review of risks, contraindications, and warning signs.",
       },
     ],
   },
@@ -1871,7 +1871,7 @@ export const procedures = [
       },
       {
         title: "Brow Lift",
-        description: "Get a non-surgical brow lift and achieve a more alert appearance with Xeomin.",
+        description: "An off-label, non-surgical brow shaping approach with Xeomin for a more alert look, planned at a consultation.",
         blog_post_title: "Achieve a Natural Brow Lift with Xeomin",
         blog_post_slug: "achieve-a-natural-brow-lift-with-xeomin",
         slug: "brow-lift",
@@ -1892,14 +1892,6 @@ export const procedures = [
         blog_post_slug: "reduce-excessive-sweating-with-xeomin",
         slug: "hyperhidrosis",
         tag: "uncommon",
-      },
-      {
-        title: "Migraines",
-        description: "Reduce the frequency and severity of migraines through targeted Xeomin injections.",
-        blog_post_title: "Managing Migraines Effectively with Xeomin",
-        blog_post_slug: "managing-migraines-effectively-with-xeomin",
-        slug: "migraines",
-        tag: "experimental",
       },
       {
         title: "Smoker's Lines",
@@ -1927,7 +1919,7 @@ export const procedures = [
       },
       {
         title: "Bunny Lines",
-        description: "Target the horizontal wrinkles that appear when scrunching your nose.",
+        description: "An off-label use of Xeomin for the lines that appear when scrunching your nose, planned at a consultation.",
         blog_post_title: "Smoothing Bunny Lines with Xeomin",
         blog_post_slug: "smoothing-bunny-lines-with-xeomin",
         slug: "bunny-lines",
@@ -2142,7 +2134,7 @@ export const procedures = [
       {
         question: "Are there any side effects?",
         answer:
-          "Temporary injection-site tenderness, bruising, or localized weakness can happen. Jenny reviews medical history, treatment area, and risk profile before recommending care.",
+          "Temporary injection-site tenderness, bruising, or localized weakness can happen. Get medical help right away if you have trouble swallowing, speaking, or breathing after treatment. These problems can happen hours to weeks after an injection. Jenny reviews medical history, treatment area, and risk profile before recommending care.",
       },
     ],
   },

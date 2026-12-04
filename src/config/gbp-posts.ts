@@ -237,7 +237,7 @@ export const GBP_POSTS: GbpPost[] = [
       `If excessive sweating affects your clothing choices, handshakes, workouts, or work days, hyperhidrosis treatment is worth a conversation at Williamsburg Med Spa in Williamsburg, VA.`,
       `Hyperhidrosis treatment uses localized injections to reduce excessive sweating in targeted areas. Underarms, palms, and feet are the most common places patients ask about, and the face, scalp, back, and other localized zones can also be discussed.`,
       `Planning starts with the area that disrupts your day the most, whether that is visible sweat marks, clammy hands, damp shoes, or facial sweating that topical antiperspirants have not controlled well. ${JENNY}, maps the highest-impact area, reviews your candidacy and health history, and plans localized treatment there.`,
-      `The effect builds over days and is temporary, so Jenny also reviews expected timing and when a maintenance visit may make sense for your sweating pattern. Temporary injection-site tenderness, bruising, or localized weakness can happen, and Jenny reviews your medical history and risk profile before recommending care.`,
+      `The effect builds over days and is temporary, so Jenny also reviews expected timing and when a maintenance visit may make sense for your sweating pattern. Temporary injection-site tenderness, bruising, or localized weakness can happen, and Jenny reviews your medical history and risk profile before recommending care. Get medical help right away if you have trouble swallowing, speaking, or breathing after treatment.`,
       `Hyperhidrosis treatment starts at ${hyperhidrosis.cash} in cash, or ${hyperhidrosis.card} online or by card.`,
       `Tap Book to request a hyperhidrosis visit.`
     ),
