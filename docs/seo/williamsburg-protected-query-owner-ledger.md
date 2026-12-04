@@ -271,3 +271,7 @@ Operational work that may proceed during the hold:
 - Investigate `/blog` discovery/index-worthiness without changing protected owner pages.
 - Reconcile stale PRs so they cannot overwrite current-main ownership decisions.
 - Collect live SERP and competitor evidence for Newport News without publishing changes.
+
+
+## Update 2026-12-04 (PR #198)
+#188 was reversed: the clinic uses only Xeomin (Austin: "she only offers xeomin as a botox alternative. we need to be truthful about that."). /procedures/botox and the homepage said Botox was offered 2026-11-20 to 2026-12-04, so the 2026-12-06 D28 read for /procedures/botox is confounded.

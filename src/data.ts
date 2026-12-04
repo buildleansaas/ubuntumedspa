@@ -1698,21 +1698,21 @@ export const procedures = [
       {
         title: "Bunny Lines",
         description:
-          "Nasal scrunch lines can be addressed with conservative Xeomin placement for patients who want refinement in this smaller treatment zone.",
+          "Nasal scrunch lines are an off-label area that can be addressed with conservative placement for patients who want refinement in this smaller zone.",
         slug: "bunny-lines",
         tag: "uncommon",
       },
       {
         title: "Subtle Brow Lift Support",
         description:
-          "In selected candidates, Xeomin can support a cleaner brow shape and brighter eye appearance as part of a full-face plan.",
+          "In selected candidates, an off-label approach can support a cleaner brow shape as part of a full-face plan.",
         slug: "subtle-brow-lift-support",
         tag: "uncommon",
       },
       {
         title: "Lip Flip",
         description:
-          "A conservative Xeomin lip-flip approach can improve upper-lip show and smile balance when anatomy and movement patterns are appropriate.",
+          "An off-label lip flip can change upper-lip show when anatomy and movement patterns are appropriate. It does not add volume, and it starts with a consultation.",
         slug: "lip-flip",
         tag: "uncommon",
       },
@@ -1777,7 +1777,7 @@ export const procedures = [
       {
         question: "What side effects are possible?",
         answer:
-          "Common side effects can include temporary injection-site redness, swelling, bruising, or tenderness. Your consultation should include a review of risks, contraindications, and warning signs.",
+          "Common side effects can include temporary redness, swelling, tenderness, or bruising at the injection site. On the Xeomin® label, bruising at the injection site is the most common side effect for upper facial lines. Get medical help right away if you have trouble swallowing, speaking, or breathing after treatment. Your consultation includes a review of risks, contraindications, and warning signs.",
       },
     ],
   },
@@ -1983,7 +1983,7 @@ export const procedures = [
       {
         question: "Are there any side effects?",
         answer:
-          "Common side effects are mild and include temporary redness, swelling, or bruising at the injection site. It's essential to consult with your practitioner regarding any potential risks.",
+          "Common side effects can include temporary redness, swelling, tenderness, or bruising at the injection site. On the Xeomin® label, bruising at the injection site is the most common side effect for upper facial lines. Get medical help right away if you have trouble swallowing, speaking, or breathing after treatment. Your consultation includes a review of risks, contraindications, and warning signs.",
       },
     ],
   },

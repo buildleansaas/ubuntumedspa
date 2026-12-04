@@ -284,3 +284,18 @@ test("hyperhidrosis (not on Xeomin's label) is called off-label on the hub and e
   assert.equal(sweating.length, 3);
   for (const page of sweating) assert.ok(page.safety?.body.includes(XEOMIN_HYPERHIDROSIS_OFF_LABEL), page.slug);
 });
+
+test("Xeomin label safety copy: both toxin pages name the most common side effect and the seek-help warning", () => {
+  // XEOMIN label, Highlights, Adverse Reactions: upper facial lines (>1%): injection site bruising.
+  assert.match(XEOMIN_SIDE_EFFECTS, /On the Xeomin® label, bruising at the injection site is the most common side effect for upper facial lines\./);
+  // XEOMIN Medication Guide, boxed warning (distant spread of toxin effect).
+  for (const [slug, question] of [
+    ["xeomin", "Are there any side effects?"],
+    ["botox", "What side effects are possible?"],
+  ] as const) {
+    const answer = procedures.find((procedure) => procedure.slug === slug)?.faqs.find((faq) => faq.question === question)?.answer ?? "";
+    assert.match(answer, /bruising at the injection site is the most common side effect for upper facial lines/, slug);
+    assert.match(answer, /Get medical help right away if you have trouble swallowing, speaking, or breathing/, slug);
+    assert.doesNotMatch(answer, /side effects are mild/i, slug);
+  }
+});

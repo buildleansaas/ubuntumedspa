@@ -114,6 +114,9 @@ const scannedFiles = [
   ...walk(join(ROOT, ".agents"), [".md"]),
   join(ROOT, "LOCALIZATION.md"),
   ...walk(join(ROOT, "docs/seo"), [".md"], false),
+  // Social post templates and the gift card guide are published as creative (PR #198 sweep found "HOLIDAY BOTOX®" there).
+  ...walk(join(ROOT, "docs/social"), [".html", ".md"]),
+  join(ROOT, "docs/gift-cards.md"),
 ];
 /**
  * Dated SEO planning notes written while the site still listed Botox and filler. They are records, not instructions:

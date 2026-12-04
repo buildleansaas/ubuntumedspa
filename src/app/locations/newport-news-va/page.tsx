@@ -39,7 +39,7 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 const serviceLinks = [
-    { href: "/procedures/xeomin", label: "Xeomin in Williamsburg", note: "Our wrinkle relaxer and a Botox® alternative, for frown lines, forehead lines, and crow's feet, with a natural, measured plan." },
+  { href: "/procedures/xeomin", label: "Xeomin in Williamsburg", note: "Our wrinkle relaxer and a Botox® alternative, for frown lines, forehead lines, and crow's feet, with a natural, measured plan." },
   { href: "/procedures/blomdahl-ear-piercing", label: "Blomdahl ear piercing", note: "Sterile single-use cassettes and hypoallergenic starter earrings at the Williamsburg clinic." },
   { href: "/procedures/blomdahl-ear-piercing/for/children", label: "Infant and kids ear piercing", note: "For parents planning a baby's or child's first earrings." },
 ];

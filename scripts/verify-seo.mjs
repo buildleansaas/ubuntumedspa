@@ -1073,6 +1073,11 @@ if (botoxParty && readSnippet(botoxParty.html).title.startsWith("Botox Parties i
 if (botoxParty && !/href=["']\/procedures\/xeomin["']/.test(botoxParty.body)) {
   fail("wrinkle relaxer party page does not link to the Xeomin owner");
 }
+// PR #198 (2026-12-04): the clinic uses only Xeomin. No served page may say it offers Botox® (#188 did, 2026-11-20 to 12-04).
+const FALSE_BOTOX_OFFER = /\bwe offer (?:both|botox)|\boffers? botox|botox® and xeomin®,? priced|botox and xeomin,? priced|priced the same/i;
+for (const page of pages) {
+  if (FALSE_BOTOX_OFFER.test(getVisibleText(page.html))) fail(`${normalizePath(page.canonicalUrl)} says the clinic offers Botox`);
+}
 if (botoxParty && /free Botox|Botox party/i.test(getVisibleText(botoxParty.html))) {
   fail("wrinkle relaxer party page still offers Botox");
 }

@@ -165,10 +165,10 @@ test("the booking text leaves gift cards out of a mixed order", async () => {
   const message = orderBookingMessage({
     orderId: "abc",
     items: [
-      { name: "Botox", quantity: 1, fulfillment: "appointment" },
+      { name: "Xeomin", quantity: 1, fulfillment: "appointment" },
       { name: "$100 Gift Card", quantity: 1, fulfillment: "email" },
     ],
   });
-  assert.match(message, /paid online for Botox \(order/);
+  assert.match(message, /paid online for Xeomin \(order/);
   assert.doesNotMatch(message, /Gift Card/);
 });
