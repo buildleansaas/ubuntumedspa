@@ -32,15 +32,14 @@ const xeominCash = formatUsdShort(25000);
 const xeominCard = cardPriceLabel(25000);
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Med Spa Newport News | Botox & Xeomin from $250 Cash",
+  title: "Med Spa Newport News | Xeomin, a Botox Alternative",
   description:
-    `Med spa Newport News patients typically drive 25–35 minutes to our Williamsburg clinic for Botox® and Xeomin® (${formatUsdShort(25000)} cash), PRP, and ear piercing.`,
+    `Med spa Newport News patients typically drive 25–35 minutes to our Williamsburg clinic for Xeomin® (a Botox® alternative, ${formatUsdShort(25000)} cash), PRP, and ear piercing.`,
   canonical: "/locations/newport-news-va",
 });
 
 const serviceLinks = [
-  { href: "/procedures/botox", label: "Botox in Williamsburg", note: "Botox and Xeomin, priced the same, for frown lines, forehead lines, and crow's feet. Jenny helps you choose." },
-  { href: "/procedures/xeomin", label: "Xeomin in Williamsburg", note: "Xeomin for frown lines, forehead lines, and crow's feet, with a natural, measured plan." },
+    { href: "/procedures/xeomin", label: "Xeomin in Williamsburg", note: "Our wrinkle relaxer and a Botox® alternative, for frown lines, forehead lines, and crow's feet, with a natural, measured plan." },
   { href: "/procedures/blomdahl-ear-piercing", label: "Blomdahl ear piercing", note: "Sterile single-use cassettes and hypoallergenic starter earrings at the Williamsburg clinic." },
   { href: "/procedures/blomdahl-ear-piercing/for/children", label: "Infant and kids ear piercing", note: "For parents planning a baby's or child's first earrings." },
 ];
@@ -54,7 +53,7 @@ const faqs = [
   {
     question: "Do you offer Botox for Newport News patients?",
     answer:
-      "Yes. Williamsburg Med Spa offers Botox® and Xeomin®, priced the same, and Jenny helps you choose. Units are not interchangeable, so your consultation compares the full treatment plan with any prior treatment you have had.",
+      "No. Williamsburg Med Spa uses Xeomin, a wrinkle relaxer in the same category as Botox, and does not offer Botox® brand. Units are not interchangeable, so your consultation compares the full Xeomin plan with any prior treatment you have had.",
   },
   {
     question: "Where is the appointment located?",
@@ -81,7 +80,7 @@ export default function NewportNewsPage() {
             <div>
               <h1 id="newport-news-heading" className={H1}>Med Spa Newport News, at Our Williamsburg Clinic</h1>
               <p className={`mt-6 ${INTRO}`}>
-                There is no Newport News street address. Botox, Xeomin, PRP, and ear-piercing visits are at Williamsburg Med Spa,
+                There is no Newport News street address. Xeomin, PRP, and ear-piercing visits are at Williamsburg Med Spa,
                 3900 Powhatan Parkway, Williamsburg, VA 23188. Take I-64 west toward Route 199 and New Town.
               </p>
               <div className="mt-6 max-w-[62ch] space-y-4 text-base leading-relaxed text-base-content/80">
@@ -91,7 +90,7 @@ export default function NewportNewsPage() {
                   Williamsburg location with conservative planning, clear timelines, and careful follow-up.
                 </p>
                 <p>
-                  Common visit goals include softening expression lines with Botox or Xeomin, asking about PRP for joints or skin, treating excessive sweating, and choosing a more clinical ear
+                  Common visit goals include softening expression lines with Xeomin, asking about PRP for joints or skin, treating excessive sweating, and choosing a more clinical ear
                   piercing appointment for a child or adult with sensitive ears.
                 </p>
               </div>
@@ -141,19 +140,20 @@ export default function NewportNewsPage() {
         <SectionHeader
           id="wrinkle-relaxer-heading"
           eyebrow="Looking for Botox near Newport News?"
-          title="Botox® and Xeomin®, 25–35 minutes away"
+          title="Xeomin®, our wrinkle relaxer, 25–35 minutes away"
         />
         <div className="mt-6 max-w-[62ch] space-y-4">
           <p className="text-lg leading-relaxed text-base-content/80">
-            Williamsburg Med Spa offers Botox® and Xeomin® for frown lines, forehead lines, and crow&apos;s feet. Both are
-            {" "}{xeominCash} cash per credit block ({xeominCard} card/online), and Jenny helps you choose. The clinic on Powhatan Parkway is typically a 25–35 minute drive from Newport News.
+            Williamsburg Med Spa does not offer Botox® brand. We use Xeomin®, a wrinkle relaxer in the same treatment
+            category, for frown lines, forehead lines, and crow&apos;s feet. It is {xeominCash} cash per credit block
+            ({xeominCard} card/online). The clinic on Powhatan Parkway is typically a 25–35 minute drive from Newport News.
           </p>
           <p className="text-base leading-relaxed text-base-content/75">
-            Read about{" "}
+            Read about our{" "}
             <Link href="/procedures/botox" className="link link-primary">
-              Botox in Williamsburg
+              Botox alternative in Williamsburg
             </Link>
-            , including how Botox and Xeomin compare and why units are not interchangeable.
+            , including how Xeomin compares and why units are not interchangeable.
           </p>
         </div>
       </Section>
@@ -161,10 +161,10 @@ export default function NewportNewsPage() {
       <Section id="compare-treatments" labelledBy="compare-treatments-heading">
         <SectionHeader
           id="compare-treatments-heading"
-          title="Botox, Xeomin, or PRP?"
+          title="Xeomin or PRP?"
           intro={
             <>
-              The right choice depends on what you want to change. Botox and Xeomin, our wrinkle relaxers, address lines caused by
+              The right choice depends on what you want to change. Xeomin, our wrinkle relaxer, addresses lines caused by
               repeated muscle movement. PRP treatments focus on skin quality, texture, and tone. Your consultation can focus
               on one option or compare both before you decide.
             </>
@@ -174,8 +174,7 @@ export default function NewportNewsPage() {
           <div className={CARD}>
             <h3 className={CARD_TITLE}>For movement-related lines</h3>
             <p className="mt-3 text-base leading-relaxed text-base-content/75">
-              Start with <Link href="/procedures/botox" className="link link-primary">Botox</Link> or{" "}
-              <Link href="/procedures/xeomin" className="link link-primary">Xeomin</Link> if your
+              Start with <Link href="/procedures/xeomin" className="link link-primary">Xeomin</Link> if your
               concern is tied to facial movement, such as frown lines or forehead lines.
             </p>
           </div>

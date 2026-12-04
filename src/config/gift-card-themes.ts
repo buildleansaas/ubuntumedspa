@@ -77,7 +77,7 @@ export const GIFT_CARD_THEMES: GiftCardTheme[] = [
     headlineLead: "Give the gift\nof a",
     headlineAccent: "refresh",
     intro:
-      "Botox®, Xeomin®, PRP facials, B-12 and more: a Williamsburg Med Spa gift card works toward any treatment or product, chosen with Jenny at the visit.",
+      "Xeomin®, PRP facials, B-12 and more: a Williamsburg Med Spa gift card works toward any treatment or product, chosen with Jenny at the visit.",
     cardKicker: "HOLIDAY GIFT CARD",
     colors: { ...TIDEWATER_NIGHT, ribbon: "#c62f3c" },
   },
