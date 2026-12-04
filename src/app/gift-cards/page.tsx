@@ -25,7 +25,7 @@ const textOnly = GIFT_CARD_TEXT_ONLY_CENTS.map(formatUsdShort).join(", ");
 export function generateMetadata(): Metadata {
   return buildPageMetadata({
     title: "Med Spa Gift Cards in Williamsburg, VA | Williamsburg Med Spa",
-    description: `Williamsburg Med Spa gift cards from ${minCash} to ${maxCash}, emailed right after checkout. Use toward Botox®, Xeomin®, PRP, B-12 and more with Jenny Brady, NP. Never expires.`,
+    description: `Williamsburg Med Spa gift cards from ${minCash} to ${maxCash}, emailed right after checkout. Use toward Xeomin®, PRP, B-12 and more with Jenny Brady, NP. Never expires.`,
     canonical: GIFT_CARDS_PATH,
     // The share card re-skins with the theme; the slug in the URL makes link previews refresh when the theme changes.
     image: `/gift-cards/opengraph-image?v=${activeGiftCardTheme().slug}`,
@@ -44,7 +44,7 @@ const FAQS = [
   {
     question: "What can the gift card be used for?",
     answer:
-      "Any treatment or product at Williamsburg Med Spa, including Botox®, Xeomin®, PRP treatments, B-12 injections, ear piercing and skincare. Each $1 on the card covers $1 at the cash price, and any value left after a visit stays on the code.",
+      "Any treatment or product at Williamsburg Med Spa, including Xeomin®, PRP treatments, B-12 injections, ear piercing and skincare. Each $1 on the card covers $1 at the cash price, and any value left after a visit stays on the code.",
   },
   {
     question: "Does the gift card expire?",

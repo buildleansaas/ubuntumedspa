@@ -41,23 +41,23 @@ h1 em{font-style:italic;color:var(--gold)}
 <script>
 const v=new URLSearchParams(location.search).get('v');
 const H={gift:1350,feed:1350,story:1920,square:1080}[v];document.documentElement.style.setProperty('--h',H+'px');
-const giftCard=`<div class="gc"><div class="ribbon"></div><div class="ribbon2"></div><img src="logo.png"><div class="t">GIFT CERTIFICATE</div><h2>Botox<sup style="font-size:.4em">®</sup> &amp;<br><em>Xeomin<sup style="font-size:.4em">®</sup></em></h2><div class="s">One $250 treatment credit</div><div class="n">Williamsburg Med Spa<small>JENNY BRADY, NP</small></div></div>`;
+const giftCard=`<div class="gc"><div class="ribbon"></div><div class="ribbon2"></div><img src="logo.png"><div class="t">GIFT CERTIFICATE</div><h2><em>Xeomin<sup style="font-size:.4em">®</sup></em></h2><div class="s">One $250 treatment credit</div><div class="n">Williamsburg Med Spa<small>JENNY BRADY, NP</small></div></div>`;
 const T={
 gift:{pad:'110px',h:`<div class="kicker">THE HOLIDAY GIFT</div>
 <h1 style="font-size:84px;margin-top:26px">Give the gift<br>of a <em>refresh</em></h1>
 <div style="margin:56px 0 44px">${giftCard}</div>
-<div class="body" style="font-size:29px">Botox® and Xeomin® gift certificates,<br>in $250 treatment credits.</div>
+<div class="body" style="font-size:29px">Xeomin® gift certificates,<br>in $250 treatment credits.</div>
 <div class="cta" style="margin-top:36px">Message us to order</div>
 <div class="foot" style="margin-top:auto;padding-bottom:10px"><b>Williamsburg Med Spa</b>williamsburgmedspa.com</div>`},
 feed:{pad:'120px',h:`<img src="logo.png" style="width:150px">
-<div class="kicker" style="margin-top:34px">HOLIDAY BOTOX®</div>
+<div class="kicker" style="margin-top:34px">HOLIDAY XEOMIN®</div>
 <h1 style="font-size:96px;margin-top:26px"><em>Refreshed</em><br>by Christmas</h1>
-<div class="body" style="margin-top:40px">Botox® and Xeomin® take about two weeks<br>to fully settle in. Book by <b style="color:var(--linen)">December 10</b><br>to be ready for the holidays.</div>
+<div class="body" style="margin-top:40px">Xeomin® takes about two weeks<br>to fully settle in. Book by <b style="color:var(--linen)">December 10</b><br>to be ready for the holidays.</div>
 <div class="price" style="margin-top:44px">$250 treatment credits<small>$250 CASH · $257.78 CARD</small></div>
 <div class="cta" style="margin-top:40px">Book at williamsburgmedspa.com</div>
 <div class="fine" style="margin-top:auto;padding-bottom:14px">Jenny Brady, NP · Williamsburg, VA · Results vary.</div>`},
 story:{pad:'170px',h:`<img src="logo.png" style="width:160px">
-<div class="kicker" style="margin-top:50px">HOLIDAY BOTOX®</div>
+<div class="kicker" style="margin-top:50px">HOLIDAY XEOMIN®</div>
 <h1 style="font-size:112px;margin-top:30px"><em>Refreshed</em><br>by Christmas</h1>
 <div class="body" style="margin-top:56px;font-size:36px">Full effect takes about two weeks.<br>Book by <b style="color:var(--linen)">December 10</b>.</div>
 <div class="price" style="margin-top:56px;font-size:46px">$250 treatment credits<small style="font-size:26px">$250 CASH · $257.78 CARD</small></div>

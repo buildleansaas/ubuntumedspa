@@ -23,7 +23,7 @@ const GOLD = "#d4ae55";
 const SLATE_TOP = "#2e3e49";
 const SLATE_BOTTOM = "#1c262d";
 
-/** The headline part of an SEO title ("Botox in Williamsburg, VA | Botox & Xeomin from $250" -> "Botox in Williamsburg, VA"). */
+/** The headline part of an SEO title ("Xeomin in Williamsburg, VA | From $250 Cash" -> "Xeomin in Williamsburg, VA"). */
 export const socialHeadline = (title: string) => {
   if (title === DEFAULT_TITLE) return "Medical spa in Williamsburg, VA";
   return title.split(/\s+[|·–—]\s+/)[0].trim();

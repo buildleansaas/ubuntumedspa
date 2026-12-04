@@ -45,10 +45,10 @@
    `docs/social/christmas-2026-fb-card.html` (open with `?v=gift`, `?v=feed` or `?v=story`, logo.png beside it, and
    screenshot with headless Chrome at 1080x1350 / 1080x1920; copy `public/logo.png` next to it first). It was made
    before online gift cards existed ("Message us to order", one $250 credit, a typed card price), so rewrite the copy
-   to match the live offer and take prices from the catalog before reusing it.
+   to match the live offer (the 2026-11-22 set named a wrinkle relaxer the clinic does not offer; the template now says Xeomin® only) and take prices from the catalog before reusing it.
 
 ## Rules
 - Never type a price in the page or theme; prices come from the catalog helpers.
-- No outcome promises in theme copy. Use the ® on Botox® and Xeomin®.
+- No outcome promises in theme copy. Use the ® on Xeomin®. The clinic does not offer Botox® (Austin, 2026-12-04); never name it as something a card buys.
 - Never call the card price a fee or surcharge (lib/price.ts): the card price is the price online.
 - Changing amounts, the per-order limit, the card price rule or the terms is a money change: it needs Austin's OK.

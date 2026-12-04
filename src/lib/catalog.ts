@@ -83,9 +83,9 @@ const validateQuantity = (catalogItem: CatalogItemConfig, quantity: number) => {
 
 /**
  * The synced Mongo record whose Stripe IDs checkout may use for a catalog slug. An item's own record that the sync retired
- * (active: false) may point at an archived Stripe price, which Checkout rejects ("botox" was retired 2026-11-04 and is
- * back 2026-11-20 at the same amount), so it is ignored until the next sync reactivates it; checkout then sends
- * price_data at the current card price. A legacy slug's record (oh-shot -> o-shot) is used as before.
+ * (active: false) may point at an archived Stripe price, which Checkout rejects, so it is ignored until the next sync
+ * reactivates it; checkout then sends price_data at the current card price. ("botox" was sold 2026-11-20 to 2026-12-04
+ * by mistake: the clinic uses only Xeomin.) A legacy slug's record (oh-shot -> o-shot) is used as before.
  */
 export const pickStripeRecord = <T extends { active?: boolean }>(
   records: Record<string, T>,

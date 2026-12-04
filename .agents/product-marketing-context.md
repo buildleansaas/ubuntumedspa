@@ -2,10 +2,12 @@
 
 *Last updated: 2026-05-08*
 
+> **Update 2026-12-04 (PR #198):** PR #188 (2026-11-20) was wrong. Austin confirmed: "she only offers xeomin as a botox alternative. we need to be truthful about that." The site carried that wrong copy from 2026-11-20 to 2026-12-04; treat search and ranking reads in that window as confounded. Never reapply #188. #188 also sold online credit blocks under that name in the same window; any buyer is handled by Austin and Jenny (refund or Xeomin credit).
+
 ## Product Overview
 **One-liner:** Williamsburg Med Spa is a Williamsburg, VA medical spa offering calm, medically grounded aesthetic, regenerative, intimate wellness, and medical ear piercing services with Jenny Brady, MSN, RN, CPNP, PMHS.
 
-**What it does:** The clinic helps local patients compare and plan treatments such as OH-Shot, PRP hair restoration, Pe-Shot, PRP therapies, Botox, Xeomin, hyperhidrosis treatment, and Blomdahl medical ear piercing. Content should help patients understand candidacy, alternatives, risks, and what to ask before booking. The clinic does not offer dermal filler or lip filler (removed 2026-11-03); never present it as a service. The clinic offers Botox® and Xeomin®, priced the same (same cash credit blocks); Jenny helps each patient choose (2026-11-20, reversing the 2026-11-04 Xeomin-only change). Copy must always say both are offered; never call Xeomin the only option.
+**What it does:** The clinic helps local patients compare and plan treatments such as Feminine Intimacy Protocol, PRP hair restoration, Male Intimacy Protocol, PRP therapies, Xeomin, hyperhidrosis treatment, and Blomdahl medical ear piercing. Content should help patients understand candidacy, alternatives, risks, and what to ask before booking. The clinic does not offer dermal filler or lip filler (removed 2026-11-03); never present it as a service. The clinic uses only Xeomin; it does not offer Botox® brand (2026-11-04). Botox appears only as the search term ("Botox alternative"), a comparison, a "we do not offer Botox®" statement, or the trademark notice.
 
 **Product category:** Local medical spa, aesthetic clinic, regenerative PRP clinic, OH-Shot provider, medical ear piercing provider.
 
@@ -29,7 +31,7 @@
 - A woman comparing OH-Shot care for bladder leakage, dryness, sensitivity, or intimacy concerns.
 - A parent looking for medical-grade Blomdahl ear piercing for a child or baby.
 - A patient comparing PRP hair restoration with hair transplant surgery.
-- A patient searching for Botox near Williamsburg, or comparing Botox, Xeomin, PRP, or hyperhidrosis treatment options.
+- A patient searching for Botox who is looking for a Botox alternative, or comparing Xeomin, PRP, or hyperhidrosis treatment options near Williamsburg.
 
 ## Personas
 | Persona | Cares about | Challenge | Value we promise |

@@ -48,9 +48,9 @@ test("gift cards are capped at $1,000 face value per order, summed across amount
   assert.throws(() => assertGiftCardOrderCap([line(100000, 1), line(2500, 1)]), /limited to \$1,000/);
   assert.throws(() => assertGiftCardOrderCap([line(50000, 3)]), /limited to \$1,000/);
   // Non-gift lines don't count toward the cap.
-  const botox = { ...COMMERCE_CATALOG_BY_SLUG.botox, quantity: 4, ...resolveCartItemPricing(COMMERCE_CATALOG_BY_SLUG.botox, 4) };
-  assert.doesNotThrow(() => assertGiftCardOrderCap([botox, line(100000, 1)]));
-  assert.equal(giftCardCashTotalCents([botox, line(10000, 2)]), 20000);
+  const xeomin = { ...COMMERCE_CATALOG_BY_SLUG.xeomin, quantity: 4, ...resolveCartItemPricing(COMMERCE_CATALOG_BY_SLUG.xeomin, 4) };
+  assert.doesNotThrow(() => assertGiftCardOrderCap([xeomin, line(100000, 1)]));
+  assert.equal(giftCardCashTotalCents([xeomin, line(10000, 2)]), 20000);
 });
 
 test("one entry key per gift card unit (the unique key that makes issuing idempotent)", () => {
@@ -165,10 +165,10 @@ test("the booking text leaves gift cards out of a mixed order", async () => {
   const message = orderBookingMessage({
     orderId: "abc",
     items: [
-      { name: "Botox", quantity: 1, fulfillment: "appointment" },
+      { name: "Xeomin", quantity: 1, fulfillment: "appointment" },
       { name: "$100 Gift Card", quantity: 1, fulfillment: "email" },
     ],
   });
-  assert.match(message, /paid online for Botox \(order/);
+  assert.match(message, /paid online for Xeomin \(order/);
   assert.doesNotMatch(message, /Gift Card/);
 });

@@ -15,7 +15,7 @@ const digitsOnly = (phone: string) => phone.replace(/[^\d+]/g, "");
 export const getOrderBookingUrl = (order: Pick<OrderRecord, "publicToken">) =>
   `${ORIGIN}/checkout/success?order=${order.publicToken}`;
 
-// Botox and Xeomin credit blocks are paid at the card price but credit the cash value; say both.
+// Xeomin credit blocks (and "botox" orders, sold before 2026-11-04 and again 2026-11-20 to 2026-12-04) are paid at the card price but credit the cash value; say both.
 const itemLabel = (item: OrderRecord["items"][number]) =>
   `${item.quantity} x ${item.name}: ${formatUsd(item.lineTotalCents)}` +
   (item.pricingMode === "increment_credit" ? ` (adds ${formatUsd(creditAmountCentsForItem(item))} treatment credit)` : "");

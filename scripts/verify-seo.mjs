@@ -319,23 +319,19 @@ const homeDescriptionTag = (home.match(/<meta\b[^>]*>/gi) || []).find(
 );
 const homeDescription = homeDescriptionTag ? getTagAttributes(homeDescriptionTag).content || "" : "";
 const expectedHomeDescription =
-  "Nurse practitioner-led med spa on Powhatan Pkwy: Botox® & Xeomin® from $250 cash, Blomdahl ear piercing $45, B-12 $25, PRP. See all prices.";
+  "Nurse practitioner-led med spa on Powhatan Pkwy: Xeomin® (a Botox® alternative) from $250 cash, Blomdahl ear piercing $45, B-12 $25, PRP. See all prices.";
 if (homeDescription !== expectedHomeDescription) {
   fail(`homepage meta description is ${JSON.stringify(homeDescription)}`);
 }
 if (homeDescription.length > 160) fail(`homepage meta description is ${homeDescription.length} characters`);
-if (!/Xeomin/.test(homeDescription) || !/Botox®/.test(homeDescription) || !/Blomdahl ear piercing/.test(homeDescription)) {
-  fail("homepage meta drops Botox, Xeomin, or Blomdahl ear piercing");
+if (!/Xeomin/.test(homeDescription) || !/Botox® alternative/.test(homeDescription) || !/Blomdahl ear piercing/.test(homeDescription)) {
+  fail("homepage meta drops Xeomin, the Botox-alternative framing, or Blomdahl ear piercing");
 }
-// The clinic offers Botox and Xeomin, priced the same (2026-11-20). /procedures/botox owns the Botox searches.
-const homeBotoxLink = homeLinks.some(
-  (link) => link.attributes.href === "/procedures/botox" && /botox in williamsburg/i.test(link.text)
+// The clinic uses only Xeomin; Botox may appear only as the searched-for term or a comparison.
+const homeBotoxAlternativeLink = homeLinks.some(
+  (link) => link.attributes.href === "/procedures/botox" && /botox alternative in williamsburg/i.test(link.text)
 );
-if (!homeBotoxLink) fail('homepage drops the "Botox in Williamsburg" link');
-// A page that says the clinic does not offer Botox, or uses only Xeomin, contradicts the business (and cost rankings).
-const FALSE_BOTOX_CLAIM =
-  /(?:\bnot|\bnever|n't|\bno longer)\s+(?:currently\s+)?(?:offer|offers|carry|carries|use|uses)\s+(?:Dysport\s+or\s+)?Botox|\bno Botox®? brand|\bonly\s+(?:uses?\s+)?Xeomin\b|\bXeomin®?[\s-]+only\b|\bwe use Xeomin\b|\bXeomin®?,?\s+not\s+Botox/i;
-if (FALSE_BOTOX_CLAIM.test(getVisibleText(home))) fail("homepage says the clinic does not offer Botox or uses only Xeomin");
+if (!homeBotoxAlternativeLink) fail('homepage drops the "Botox alternative in Williamsburg" link');
 if (/filler/i.test(homeDescription)) fail("homepage meta includes filler language");
 
 const readSnippet = (html) => {
@@ -362,29 +358,29 @@ const snippetExpectations = {
         "Holiday sibling offer through Dec 31: 2 kids, both ears, $140 cash ($144.50 card). Sterile Blomdahl ear piercing in Williamsburg, VA by a pediatric NP.",
     },
   },
-  // Xeomin hub-and-satellite cluster (src/lib/xeomin-concerns.ts). Cash price first; Botox® is offered too, priced the same.
+  // Xeomin hub-and-satellite cluster (src/lib/xeomin-concerns.ts). Cash price first, Botox® only as the search term.
   "/procedures/xeomin/for/frown-lines": {
     title: "Xeomin for Frown Lines in Williamsburg, VA | From $250 Cash",
     description:
-      "Xeomin® for frown lines (11s) in Williamsburg, VA. We also offer Botox®, priced the same. $250 cash per credit block ($257.78 card). Nurse-led.",
+      "Looking for Botox® for frown lines (11s)? We use Xeomin® in Williamsburg, VA. $250 cash per credit block ($257.78 card). Nurse-led, conservative dosing.",
     h1: "Xeomin for Frown Lines (11s) in Williamsburg, VA",
   },
   "/procedures/xeomin/for/forehead-lines": {
     title: "Xeomin for Forehead Lines in Williamsburg, VA | From $250 Cash",
     description:
-      "Xeomin® for forehead lines in Williamsburg, VA. We also offer Botox®, priced the same. $250 cash per credit block ($257.78 card). Planned around your brows.",
+      "Looking for Botox® for forehead lines? We use Xeomin® in Williamsburg, VA. $250 cash per credit block ($257.78 card). Planned around your brows.",
     h1: "Xeomin for Forehead Lines in Williamsburg, VA",
   },
   "/procedures/xeomin/for/crows-feet": {
     title: "Xeomin for Crow's Feet in Williamsburg, VA | From $250 Cash",
     description:
-      "Xeomin® for crow's feet in Williamsburg, VA. We also offer Botox®, priced the same. $250 cash per credit block ($257.78 card). Planned to keep a natural smile.",
+      "Looking for Botox® for crow's feet? We use Xeomin® in Williamsburg, VA. $250 cash per credit block ($257.78 card). Planned to keep a natural smile.",
     h1: "Xeomin for Crow's Feet in Williamsburg, VA",
   },
   "/procedures/xeomin/for/lip-flip": {
     title: "Xeomin Lip Flip in Williamsburg, VA | From $250 Cash",
     description:
-      "Xeomin® lip flip in Williamsburg, VA (Botox® also offered). Consult first: it does not add volume. $250 cash per credit block ($257.78 card).",
+      "Looking for Botox® for a lip flip? We use Xeomin® in Williamsburg, VA. Consult first: it does not add volume. $250 cash per credit block ($257.78 card).",
     h1: "Xeomin Lip Flip in Williamsburg, VA",
   },
   "/procedures/xeomin/cost": {
@@ -568,10 +564,9 @@ if (/Quick read|Popular searches|Easy internal links/.test(newportNews)) {
 if (!newportNews.includes("Do you offer Botox for Newport News patients?")) {
   fail("Newport News owner is missing the visible Botox/Xeomin answer");
 }
-if (!/Botox in Williamsburg/.test(newportNews)) {
-  fail('Newport News owner is missing the "Botox in Williamsburg" link');
+if (!/Botox alternative in Williamsburg/.test(newportNews)) {
+  fail('Newport News owner is missing the "Botox alternative in Williamsburg" link');
 }
-if (FALSE_BOTOX_CLAIM.test(getVisibleText(newportNews))) fail("Newport News owner says the clinic does not offer Botox or uses only Xeomin");
 if (!newportNews.includes('"@type":"FAQPage"')) {
   fail("Newport News owner is missing server-rendered FAQPage schema");
 }
@@ -580,7 +575,7 @@ const ownerPageExpectations = {
   "/prices": {
     title: "Med Spa Prices in Williamsburg, VA | Cash and Card Prices",
     description:
-      "Every price posted: Botox® & Xeomin® from $250 cash per credit block, ear piercing $45, B-12 $25, PRP facial $600. Cash price first, card/online price shown.",
+      "Every price posted: Xeomin® from $250 cash per credit block, ear piercing $45, B-12 $25, PRP facial $600. Cash price first, card/online price shown.",
     h1: "Williamsburg Med Spa Prices",
     required: [
       "$250 credit blocks · $250 cash · $257.78 card/online",
@@ -965,23 +960,22 @@ for (const path of priorityPaths) {
 const botoxPage = pages.find((page) => normalizePath(page.canonicalUrl) === "/procedures/botox");
 if (botoxPage) {
   const botoxSnippet = readSnippet(botoxPage.html);
-  if (botoxSnippet.h1 !== "Botox® in Williamsburg, VA") {
-    fail(`Botox H1 changed: ${JSON.stringify(botoxSnippet.h1)}`);
+  if (botoxSnippet.h1 !== "A Botox Alternative in Williamsburg, VA: We Use Xeomin®") {
+    fail(`Botox-alternative H1 changed: ${JSON.stringify(botoxSnippet.h1)}`);
   }
-  if (botoxSnippet.title !== "Botox in Williamsburg, VA | Botox & Xeomin from $250 Cash") {
-    fail(`Botox title changed: ${JSON.stringify(botoxSnippet.title)}`);
+  if (botoxSnippet.title !== "Botox Alternative in Williamsburg, VA | Xeomin® from $250 Cash") {
+    fail(`Botox-alternative title changed: ${JSON.stringify(botoxSnippet.title)}`);
   }
-  if (!/Botox® and Xeomin®/.test(botoxSnippet.description) || !/\$250 cash/.test(botoxSnippet.description)) {
-    fail("Botox meta dropped Botox and Xeomin or the cash price");
+  if (!/We use Xeomin®/.test(botoxSnippet.description) || !/\$250 cash/.test(botoxSnippet.description)) {
+    fail("Botox-alternative meta dropped Xeomin or the cash price");
   }
-  if (!unescapeHtml(botoxPage.html).includes("Botox® is a registered trademark of Allergan, Inc., an AbbVie company. Williamsburg Med Spa is not affiliated with Allergan.")) {
-    fail("Botox page is missing the trademark notice");
+  if (!botoxPage.html.includes("Botox® is a registered trademark of Allergan, Inc., an AbbVie company. Williamsburg Med Spa is not affiliated with Allergan and does not offer Botox® brand.")) {
+    fail("Botox-alternative page is missing the trademark disclaimer");
   }
-  if (!/BOTOX Cosmetic&#x27;s FDA label covers|BOTOX Cosmetic's FDA label covers/.test(botoxPage.html)) fail("Botox page is missing its off-label note");
-  // The Botox page sells the botox catalog item (priced like Xeomin).
-  if (!/id=["']botox-quantity["']/.test(botoxPage.html)) fail("Botox page purchase panel is not the Botox item");
-  if (!/href=["']\/procedures\/xeomin["']/.test(botoxPage.body)) fail("Botox page does not link to /procedures/xeomin");
-  if (FALSE_BOTOX_CLAIM.test(getVisibleText(botoxPage.html))) fail("Botox page says the clinic does not offer Botox or uses only Xeomin");
+  // The Botox-alternative page sells the Xeomin item; the "botox" catalog item was removed.
+  if (!/id=["']xeomin-quantity["']/.test(botoxPage.html) || /id=["']botox-quantity["']/.test(botoxPage.html)) {
+    fail("Botox-alternative page purchase panel is not the Xeomin item");
+  }
 }
 // Xeomin cluster: every satellite links to the hub with the descriptive anchor and to the product page; the hub and the
 // product page link to every satellite; FAQ schema matches the visible FAQ list; the cash price shows before the card price.
@@ -1034,14 +1028,13 @@ for (const path of xeominClusterPaths) {
   const anchors = extractAll(page.body, /<a[^>]+href=["']\/procedures\/botox["'][^>]*>([\s\S]*?)<\/a>/gi).map((value) =>
     getVisibleText(value).trim()
   );
-  if (!anchors.includes("Botox in Williamsburg")) fail(`${path} does not link to /procedures/botox as "Botox in Williamsburg"`);
+  if (!anchors.includes("Botox alternative in Williamsburg")) fail(`${path} does not link to /procedures/botox as "Botox alternative in Williamsburg"`);
   if (!linksTo(page.body, "/procedures/xeomin")) fail(`${path} does not link to /procedures/xeomin`);
   for (const sibling of xeominClusterPaths.filter((candidate) => candidate !== path)) {
     if (!linksTo(page.body, sibling)) fail(`${path} does not link to sibling ${sibling}`);
   }
   const text = getVisibleText(page.html);
-  if (!/We offer Botox® and Xeomin®|Botox® is priced the same as Xeomin®/.test(text)) fail(`${path} is missing the "we offer Botox® and Xeomin®" line`);
-  if (FALSE_BOTOX_CLAIM.test(text)) fail(`${path} says the clinic does not offer Botox or uses only Xeomin`);
+  if (!/We use Xeomin®/.test(text)) fail(`${path} is missing the "We use Xeomin®" line`);
   const cashIndex = text.indexOf("$250 cash");
   if (cashIndex < 0 || cashIndex > text.indexOf("$257.78")) fail(`${path} does not show the $250 cash price before the card price`);
   if (!text.includes("Temporary side effects can include redness, bruising, tenderness, or swelling at injection sites.")) {
@@ -1071,20 +1064,56 @@ if (eventsPage) {
   if (eventsTitle === "Botox Parties in Williamsburg, VA | Private Med Spa Events") {
     fail("events title still competes for Botox Williamsburg");
   }
-  if (!/href=["']\/procedures\/botox["']/.test(eventsPage.body)) fail("events page does not link to the Botox owner page");
+  if (!/href=["']\/procedures\/xeomin["']/.test(eventsPage.body)) fail("events page does not link to the Xeomin owner");
 }
 const botoxParty = pages.find((page) => normalizePath(page.canonicalUrl) === "/events/botox-party");
 if (botoxParty && readSnippet(botoxParty.html).title.startsWith("Botox Parties in Williamsburg")) {
   fail("Botox party title still competes for Botox Williamsburg");
 }
-if (botoxParty && !/href=["']\/procedures\/botox["']/.test(botoxParty.body)) {
-  fail("wrinkle relaxer party page does not link to the Botox owner page");
+if (botoxParty && !/href=["']\/procedures\/xeomin["']/.test(botoxParty.body)) {
+  fail("wrinkle relaxer party page does not link to the Xeomin owner");
 }
-if (botoxParty && FALSE_BOTOX_CLAIM.test(getVisibleText(botoxParty.html))) {
-  fail("wrinkle relaxer party page says the clinic does not offer Botox or uses only Xeomin");
+// PR #198 (2026-12-04): the clinic uses only Xeomin. No sitemap page's visible text may say it offers Botox®
+// (#188 did, 2026-11-20 to 12-04). Source files are covered more fully by src/lib/botox-honesty.test.ts.
+const BOTOX_OFFER_PATTERNS = [
+  /\b(?:offer(?:s|ing)?|provide[sd]?|providing|carr(?:y|ies)|sell(?:s|ing)?)\s+(?:(?:xeomin|dysport)\s*®?\s*(?:and|&|or)\s+)?botox/i,
+  /\bbotox\s*®?\s*(?:and|&)\s*xeomin\s*®?,?\s*(?:priced the same|(?:at )?the same price|same price)/i,
+  /\bbotox\s*®?\s*(?:is|are)\s+(?:now\s+)?available\b/i,
+];
+const isDenialOrQuestion = (sentence) => /\b(?:not|never|no longer)\b|n['’]t\b/i.test(sentence) || /\?\s*$/.test(sentence);
+const findFalseBotoxOffer = (text) =>
+  text
+    .split(/(?<=[.!?])\s+/)
+    .filter((sentence) => BOTOX_OFFER_PATTERNS.some((pattern) => pattern.test(sentence)) && !isDenialOrQuestion(sentence));
+for (const fixture of [
+  "We offer Botox® and Xeomin®, priced the same.",
+  "We do offer Botox®.",
+  "We offer Xeomin® and Botox® in Williamsburg.",
+  "Now offering Botox for the holidays.",
+  "Botox is available at Williamsburg Med Spa.",
+  "Botox and Xeomin at the same price.",
+]) {
+  if (!findFalseBotoxOffer(fixture).length) fail(`Botox-offer check misses: ${fixture}`);
+}
+for (const allowed of [
+  "Williamsburg Med Spa does not offer Botox® brand.",
+  "We don't offer Botox.",
+  "Do you offer Botox ® ?",
+  "Does Williamsburg Med Spa offer Botox?",
+  "We offer both cash and card prices.",
+  "We use Xeomin®, a wrinkle relaxer in the same category as Botox®.",
+]) {
+  if (findFalseBotoxOffer(allowed).length) fail(`Botox-offer check flags honest copy: ${allowed}`);
+}
+for (const page of pages) {
+  const hits = findFalseBotoxOffer(getVisibleText(page.html));
+  if (hits.length) fail(`${normalizePath(page.canonicalUrl)} says the clinic offers Botox: ${JSON.stringify(hits[0].slice(0, 120))}`);
+}
+if (botoxParty && /free Botox|Botox party/i.test(getVisibleText(botoxParty.html))) {
+  fail("wrinkle relaxer party page still offers Botox");
 }
 const newportNewsSnippet = readSnippet(newportNews);
-if (newportNewsSnippet.title !== "Med Spa Newport News | Botox & Xeomin from $250 Cash") {
+if (newportNewsSnippet.title !== "Med Spa Newport News | Xeomin, a Botox Alternative") {
   fail(`Newport News title is ${JSON.stringify(newportNewsSnippet.title)}`);
 }
 if (!/25–35 minute drive from Newport News/.test(getVisibleText(newportNews))) {
