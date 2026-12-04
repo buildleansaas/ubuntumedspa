@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 
-import { CARD_GRID, Section } from "components/layout";
+import { cardGridFor, Section } from "components/layout";
 
 // Searches the homepage shows up for, each answered under its own H2 (ScaleSleek f_vh33afabed, 2026-11-06).
 // The clinic offers Botox and Xeomin (priced the same). 2026-12-04: the Hydrafacial and dermal filler answers were removed;
@@ -32,7 +32,7 @@ export const getSearchAnswers = (xeominCash: string, xeominCard: string): Search
 export default function SearchAnswers({ xeominCash, xeominCard }: { xeominCash: string; xeominCard: string }) {
   return (
     <Section tight label="Botox and Xeomin in Williamsburg" data-search-answers>
-      <div className={CARD_GRID}>
+      <div className={cardGridFor(getSearchAnswers(xeominCash, xeominCard).length)}>
         {getSearchAnswers(xeominCash, xeominCard).map((item) => (
           <article key={item.id} aria-labelledby={item.id}>
             <h2 id={item.id} className="font-display text-xl leading-snug tracking-tight text-base-content/90">

@@ -265,5 +265,5 @@ export const getPublishedEarPiercingIntentPage = (slug: string) =>
 // 2026-12-04: the town-name piercing pages were retired; these areas now link to their /locations/ pages.
 export const getRelatedAreasForIntent = (page: EarPiercingIntentPage) =>
   page.relatedAreaSlugs
-    .map((slug) => localServiceAreas.find((area) => area.slug === slug))
+    .map((slug) => localServiceAreas.find((area) => area.slug === slug && area.hasLocationPage))
     .filter((area): area is (typeof localServiceAreas)[number] => Boolean(area));

@@ -140,6 +140,18 @@ Decision:
 - Any improvement must be surgical and must preserve the current procedure URL, local-intent language, provider proof, and exact canonical.
 - Do not create a second Williamsburg ear-piercing owner.
 
+## 2026-12-04 retirement (PR #196): read this before the sections below
+
+After Google's November 2026 core update (Nov 10–24) the site's organic positions slid sitewide. Search Console showed no manual action and no security issue. Austin approved the cleanup plan in chat on 2026-12-04 ("there's some BS that we tried to rank for competitively by offering alternatives, how do we fix things up", then "begin working on it"). PR #196 retires:
+
+- the 5 alternatives posts (Hydrafacial, Dysport, Sculptra, Kybella, CoolSculpting) → closest real service or `/procedures`;
+- the homepage Hydrafacial and dermal filler answers (the homepage no longer targets `hydrafacial williamsburg va` or `dermal fillers williamsburg va`);
+- every town-name copy: ear piercing `/near/{williamsburg,yorktown,newport-news}-va` → `/procedures/blomdahl-ear-piercing`; PRP Breast Lift, PRP Face Lift and Xeomin `/near/{newport-news,yorktown}-va` → their hubs.
+
+This reverses the 2026-11-05 move of `xeomin newport news` to `/procedures/xeomin/near/newport-news-va` (PR #167, from the 2026-11-04 plan Austin approved). New owners: `/procedures/blomdahl-ear-piercing` for every Williamsburg ear piercing query (one owner, no `/near/` competitor); `/locations/newport-news-va` for the Newport News queries, including `xeomin newport news`; `/procedures/xeomin` and `/procedures/botox` for Xeomin and Botox.
+
+Measurement note: the D28 read for the `/procedures/botox` owner transfer (2026-12-06) is confounded. The core update and this homepage edit both land inside its window. Record it, but don't act on it alone.
+
 ### Newport News service demand
 
 Protected and intended current owner: `https://www.williamsburgmedspa.com/locations/newport-news-va`

@@ -69,17 +69,10 @@ const rules: [RegExp, (match: RegExpMatchArray) => Source[]][] = [
   [/^\/staff\/jenny-brady$/, () => ["src/app/staff/jenny-brady/page.tsx"]],
   [/^\/locations(?:\/([a-z-]+))?$/, (m) => [m[1] ? `src/app/locations/${m[1]}/page.tsx` : "src/app/locations/page.tsx"]],
   [
-    /^\/procedures\/blomdahl-ear-piercing\/near\/[a-z-]+$/,
-    () => ["src/app/procedures/blomdahl-ear-piercing/near/[areaSlug]/page.tsx", "src/lib/local-service-areas.ts"],
-  ],
-  [
     /^\/procedures\/blomdahl-ear-piercing\/for\/[a-z-]+$/,
     () => ["src/app/procedures/blomdahl-ear-piercing/for/[intentSlug]/page.tsx", "src/lib/ear-piercing-intents.ts"],
   ],
   [/^\/procedures\/hyperhidrosis-treatment\/for\/[a-z-]+$/, () => satellite("src/app/procedures/hyperhidrosis-treatment/for/[concernSlug]/page.tsx")],
-  [/^\/procedures\/prp-breast-lift\/near\/[a-z-]+$/, () => satellite("src/app/procedures/prp-breast-lift/near/[areaSlug]/page.tsx")],
-  [/^\/procedures\/prp-face-lift\/near\/[a-z-]+$/, () => satellite("src/app/procedures/prp-face-lift/near/[areaSlug]/page.tsx")],
-  [/^\/procedures\/xeomin\/near\/[a-z-]+$/, () => satellite("src/app/procedures/xeomin/near/[areaSlug]/page.tsx")],
   [/^\/procedures\/xeomin\/for\/[a-z-]+$/, () => xeominCluster("src/app/procedures/xeomin/for/[concernSlug]/page.tsx")],
   [/^\/procedures\/xeomin\/cost$/, () => xeominCluster("src/app/procedures/xeomin/cost/page.tsx")],
   [/^\/procedures\/([a-z0-9-]+)$/, (m) => ["src/app/procedures/[slug]/page.tsx", { dataEntry: "procedures", slug: m[1] }]],

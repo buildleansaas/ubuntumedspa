@@ -220,9 +220,9 @@ const nextConfig = {
         ["/blog/hair-loss-got-you-down-discover-prp-your-new-ally-in-hair-restoration", "/procedures/prp-hair-restoration"],
         ["/blog/unleashing-the-power-of-the-prp-facelift-your-non-surgical-key-to-youthful-skin", "/procedures/prp-face-lift"],
       ].map(([source, destination]) => ({ source, destination, permanent: true })),
-      // 2026-11-03 (issue #147): filler is no longer offered and Jenny's surname is now Brady.
       // 2026-12-04: retired alternatives posts and town-name service copies (src/config/cleanup-redirects.mjs).
       ...CLEANUP_REDIRECTS.map(([source, destination]) => ({ source, destination, permanent: true })),
+      // 2026-11-03 (issue #147): filler is no longer offered and Jenny's surname is now Brady.
       ...REMOVED_URL_REDIRECTS.map(([source, destination]) => ({ source, destination, permanent: true })),
     ];
   },
