@@ -433,8 +433,9 @@ if (reviewPage && !/href=["']\/procedures\/blomdahl-ear-piercing["']/.test(revie
 
 if (!home.includes('id="blomdahl-callout"')) fail("homepage is missing #blomdahl-callout");
 if (!home.includes('id="oh-shot-callout"')) fail("homepage dropped the OH-Shot callout");
-if (!home.includes("Cellular Medicine Association-trained and certified OH-Shot provider.")) {
-  fail("homepage dropped the OH-Shot CMA credential strip");
+// #195 renamed the visible service names: OH-Shot -> Feminine Intimacy Protocol, Pe-Shot -> Male Intimacy Protocol (slugs kept).
+if (!home.includes("Cellular Medicine Association-trained and certified Feminine Intimacy Protocol provider.")) {
+  fail("homepage dropped the Feminine Intimacy Protocol CMA credential strip");
 }
 const homepagePiercingBooking =
   "/consult?procedure=blomdahl-ear-piercing&amp;utm_source=website&amp;utm_medium=homepage_callout&amp;utm_campaign=ear_piercing_homepage";
@@ -1131,7 +1132,7 @@ if (!homeSearchAnswers) fail("homepage is missing the [data-search-answers] sect
 if (/Hydrafacial|dermal fillers in Williamsburg/i.test(homeSearchAnswers)) fail("homepage still has a section about a treatment the clinic does not offer");
 const ohShot = pages.find((page) => normalizePath(page.canonicalUrl) === "/procedures/oh-shot");
 if (!ohShot) fail("OH-Shot owner missing from sitemap");
-if (ohShot && !readSnippet(ohShot.html).title.includes("OH-Shot")) fail("OH-Shot title dropped the OH-Shot name");
+if (ohShot && !readSnippet(ohShot.html).title.includes("Feminine Intimacy Protocol")) fail("/procedures/oh-shot title dropped the Feminine Intimacy Protocol name");
 if (ohShot && !/Cellular Medicine Association/.test(ohShot.html)) fail("OH-Shot page dropped CMA credential copy");
 if (sitemapUrls.some((url) => /\/procedures\/o-shot(?:\/|$)/.test(new URL(url).pathname))) {
   fail("sitemap still contains a legacy o-shot URL");
@@ -1169,8 +1170,8 @@ if (termsPage) {
     "(804) 738-9483",
     "not a diagnosis",
     "does not add a cancellation fee",
-    "OH-Shot",
-    "Pe-Shot",
+    "Feminine Intimacy Protocol",
+    "Male Intimacy Protocol",
   ]) {
     if (!termsText.includes(required)) fail(`terms page missing ${required}`);
   }
@@ -1213,8 +1214,8 @@ const personBlocks = [...home.matchAll(/<script[^>]+type=["']application\/ld\+js
 if (!personBlocks.length) fail("homepage is missing Jenny Brady Person schema");
 for (const person of personBlocks) {
   const credentialNames = (person.hasCredential || []).map((credential) => credential.name);
-  if (!credentialNames.includes("Cellular Medicine Association-certified OH-Shot provider")) {
-    fail("Jenny Person schema dropped the CMA OH-Shot credential");
+  if (!credentialNames.includes("Cellular Medicine Association-certified Feminine Intimacy Protocol provider")) {
+    fail("Jenny Person schema dropped the CMA Feminine Intimacy Protocol credential");
   }
   if (!credentialNames.includes("Certified Blomdahl provider")) {
     fail("Jenny Person schema dropped the Blomdahl credential");
