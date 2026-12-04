@@ -8,10 +8,8 @@ export const HOME_OWNER_ANCHOR = "med spa williamsburg va";
 
 // Dynamic routes that render this link. Static pages import the component directly.
 export const HOME_OWNER_LINK_PROCEDURES = new Set(["xeomin", "botox", "blomdahl-ear-piercing"]);
-export const HOME_OWNER_LINK_POSTS = new Set([
-  "kybella-alternatives-in-williamsburg-va",
-  "coolsculpting-alternatives-in-williamsburg-va",
-]);
+// 2026-12-04: the two posts that used this (Kybella and CoolSculpting alternatives) were retired.
+export const HOME_OWNER_LINK_POSTS = new Set<string>([]);
 
 export default function HomeOwnerLink({ className = "" }: { className?: string }) {
   return (

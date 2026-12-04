@@ -42,10 +42,7 @@ test("every competing static page renders the home owner link", () => {
 
 test("competing procedure and blog pages render the home owner link", () => {
   assert.deepEqual([...HOME_OWNER_LINK_PROCEDURES].sort(), ["blomdahl-ear-piercing", "botox", "xeomin"]);
-  assert.deepEqual([...HOME_OWNER_LINK_POSTS].sort(), [
-    "coolsculpting-alternatives-in-williamsburg-va",
-    "kybella-alternatives-in-williamsburg-va",
-  ]);
+  assert.deepEqual([...HOME_OWNER_LINK_POSTS].sort(), []);
   for (const slug of HOME_OWNER_LINK_POSTS) {
     readFileSync(`src/markdown/${slug}.mdx`, "utf8");
   }
@@ -62,22 +59,16 @@ const { default: SearchAnswers, getSearchAnswers } = require("../views/search-an
 const { default: Jumbotron } = require("../views/jumbotron") as typeof import("../views/jumbotron");
 const text = (html: string) => html.replace(/<[^>]+>/g, "").replace(/&#x27;|&#39;/g, "'").replace(/\s+/g, " ");
 
-test("homepage answers the Botox, Hydrafacial and dermal filler searches under H2s that say what is offered", () => {
+test("homepage answers the Botox search under an H2 and has no sections about treatments the clinic does not offer", () => {
   const html = renderToStaticMarkup(createElement(SearchAnswers, { xeominCash: "$250", xeominCard: "$257.78" }));
   const h2s = [...html.matchAll(/<h2[^>]*>(.*?)<\/h2>/g)].map((match) => text(match[1]));
-  assert.deepEqual(h2s, [
-    "Botox and Xeomin in Williamsburg, VA",
-    "Hydrafacial in Williamsburg, VA? We offer PRP Facial instead",
-    "Dermal fillers in Williamsburg, VA: not offered here",
-  ]);
+  assert.deepEqual(h2s, ["Botox and Xeomin in Williamsburg, VA"]);
   // Every FAQPage question in the schema is visible on the page, with its answer.
   for (const item of getSearchAnswers("$250", "$257.78")) {
     assert.ok(text(html).includes(`${item.question} ${item.answer}`), `not visible: ${item.question}`);
   }
-  // The Hydrafacial answer and its follow-up sentence are the original FAQ copy, unchanged.
-  assert.ok(text(html).includes("No. Williamsburg Med Spa does not offer Hydrafacial. For glow, texture, and skin quality, ask about PRP Facial."));
-  assert.ok(text(html).includes("PRP Facial is the in-office option to discuss. The Hydrafacial alternatives guide explains the difference."));
-  assert.match(text(html), /does not offer dermal fillers/);
+  // 2026-12-04: the Hydrafacial and dermal filler answers were retired with the alternatives posts.
+  assert.doesNotMatch(text(html), /hydrafacial|dermal filler/i);
   const home = readFileSync("src/app/page.tsx", "utf8");
   assert.match(home, /<SearchAnswers xeominCash=\{XEOMIN_CASH\} xeominCard=\{XEOMIN_CARD\} \/>/);
   assert.match(home, /faqs=\{\[\.\.\.getSearchAnswers\(XEOMIN_CASH, XEOMIN_CARD\), \.\.\.homeFaqs\]\}/);

@@ -4,7 +4,8 @@ import Link from "next/link";
 import { CARD_GRID, Section } from "components/layout";
 
 // Searches the homepage shows up for, each answered under its own H2 (ScaleSleek f_vh33afabed, 2026-11-06).
-// The clinic offers Botox and Xeomin (priced the same), and does not offer Hydrafacial or dermal fillers: each answer says so plainly.
+// The clinic offers Botox and Xeomin (priced the same). 2026-12-04: the Hydrafacial and dermal filler answers were removed;
+// the homepage covers only treatments the clinic offers.
 export type SearchAnswer = {
   id: string;
   heading: string;
@@ -26,43 +27,11 @@ export const getSearchAnswers = (xeominCash: string, xeominCard: string): Search
       { href: "/blog/botox-vs-xeomin-williamsburg-va", label: "Botox® vs. Xeomin®" },
     ],
   },
-  {
-    id: "home-hydrafacial",
-    heading: "Hydrafacial in Williamsburg, VA? We offer PRP Facial instead",
-    question: "Do you offer Hydrafacial in Williamsburg?",
-    answer:
-      "No. Williamsburg Med Spa does not offer Hydrafacial. For glow, texture, and skin quality, ask about PRP Facial.",
-    links: [],
-    more: (
-      <>
-        <Link href="/procedures/prp-facial" className="link link-primary">
-          PRP Facial
-        </Link>{" "}
-        is the in-office option to discuss. The{" "}
-        <Link href="/blog/hydrafacial-alternatives-in-williamsburg-va" className="link link-primary">
-          Hydrafacial alternatives guide
-        </Link>{" "}
-        explains the difference.
-      </>
-    ),
-  },
-  {
-    id: "home-dermal-fillers",
-    heading: "Dermal fillers in Williamsburg, VA: not offered here",
-    question: "Do you offer dermal fillers in Williamsburg?",
-    answer:
-      "No. Williamsburg Med Spa does not offer dermal fillers, including lip filler. For lines that show when you frown, raise your brows, or squint, ask about Botox or Xeomin. For skin texture and glow, ask about PRP Facial.",
-    links: [
-      { href: "/procedures/botox", label: "Botox" },
-      { href: "/procedures/xeomin", label: "Xeomin" },
-      { href: "/procedures/prp-facial", label: "PRP Facial" },
-    ],
-  },
 ];
 
 export default function SearchAnswers({ xeominCash, xeominCard }: { xeominCash: string; xeominCard: string }) {
   return (
-    <Section tight label="Botox and Xeomin, Hydrafacial, and dermal fillers in Williamsburg" data-search-answers>
+    <Section tight label="Botox and Xeomin in Williamsburg" data-search-answers>
       <div className={CARD_GRID}>
         {getSearchAnswers(xeominCash, xeominCard).map((item) => (
           <article key={item.id} aria-labelledby={item.id}>

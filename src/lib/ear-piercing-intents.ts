@@ -1,5 +1,5 @@
 import { EAR_PIERCING_PRICES } from "config/commerce-catalog";
-import { publishedEarPiercingAreas } from "lib/local-service-areas";
+import { localServiceAreas } from "lib/local-service-areas";
 
 export type EarPiercingIntentStatus = "published" | "draft";
 
@@ -262,7 +262,8 @@ export const publishedEarPiercingIntentPages = earPiercingIntentPages.filter((pa
 export const getPublishedEarPiercingIntentPage = (slug: string) =>
   publishedEarPiercingIntentPages.find((page) => page.slug === slug);
 
+// 2026-12-04: the town-name piercing pages were retired; these areas now link to their /locations/ pages.
 export const getRelatedAreasForIntent = (page: EarPiercingIntentPage) =>
   page.relatedAreaSlugs
-    .map((slug) => publishedEarPiercingAreas.find((area) => area.slug === slug))
-    .filter((area): area is (typeof publishedEarPiercingAreas)[number] => Boolean(area));
+    .map((slug) => localServiceAreas.find((area) => area.slug === slug))
+    .filter((area): area is (typeof localServiceAreas)[number] => Boolean(area));

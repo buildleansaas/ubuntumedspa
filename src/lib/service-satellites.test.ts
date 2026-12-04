@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
 
@@ -18,7 +18,9 @@ import {
   satellitePath,
   serviceSatellitePages,
   serviceSatellitePaths,
+  retiredNearSatellitePages,
 } from "./service-satellites";
+import { RETIRED_ALTERNATIVES_POSTS, RETIRED_NEAR_PAGES } from "../config/cleanup-redirects.mjs";
 import {
   XEOMIN_COST_PATH,
   XEOMIN_HUB_PATH,
@@ -28,9 +30,6 @@ import {
   XEOMIN_TRADEMARK_NOTE,
   xeominConcernPages,
 } from "./xeomin-concerns";
-// Plain ES module shared with scripts/verify-seo.mjs.
-import { unsupportedPrpBreastClaimClasses } from "../../scripts/lib/prp-breast-claims.mjs";
-import { findFalseBotoxClaims } from "./botox-honesty.test";
 
 const ROOT = process.cwd();
 const read = (path: string) => readFileSync(join(ROOT, path), "utf8");
@@ -39,12 +38,6 @@ const EXPECTED_PATHS = [
   "/procedures/hyperhidrosis-treatment/for/underarm-sweating",
   "/procedures/hyperhidrosis-treatment/for/sweaty-palms",
   "/procedures/hyperhidrosis-treatment/for/sweaty-feet",
-  "/procedures/prp-breast-lift/near/newport-news-va",
-  "/procedures/prp-breast-lift/near/yorktown-va",
-  "/procedures/prp-face-lift/near/newport-news-va",
-  "/procedures/prp-face-lift/near/yorktown-va",
-  "/procedures/xeomin/near/newport-news-va",
-  "/procedures/xeomin/near/yorktown-va",
 ];
 
 const CASH = {
@@ -151,14 +144,14 @@ test("each satellite links to its hub and its siblings; near pages link to their
 });
 
 test("each hub links to all of its satellites", () => {
-  for (const hub of ["hyperhidrosis-treatment", "prp-breast-lift", "prp-face-lift", "xeomin"]) {
+  for (const hub of ["hyperhidrosis-treatment"]) {
     const group = getHubSatelliteGroup(hub);
     assert.ok(group, hub);
     const expected = serviceSatellitePages.filter((page) => page.hubSlug === hub).map(satellitePath);
     assert.deepEqual(group.links.map((link) => link.href).sort(), expected.sort(), hub);
   }
-  // The Botox page (Botox and Xeomin, priced the same) links the Xeomin area pages too.
-  assert.deepEqual(getHubSatelliteGroup("botox")?.links, getHubSatelliteGroup("xeomin")?.links);
+  // 2026-12-04: the town-name pages were retired, so these hubs no longer render a "Coming from the Peninsula?" grid.
+  for (const hub of ["prp-breast-lift", "prp-face-lift", "xeomin", "botox"]) assert.equal(getHubSatelliteGroup(hub), null, hub);
   const hubRoute = read("src/app/procedures/[slug]/page.tsx");
   assert.match(hubRoute, /getHubSatelliteGroup\(procedure\.slug\)/);
   assert.match(hubRoute, /satelliteGroup\.links\.map/);
@@ -170,9 +163,6 @@ test("the sitemaps list every satellite, and the routes serve exactly those slug
   assert.match(read("src/app/html-sitemap/page.tsx"), /serviceSatellitePages\.map/);
   for (const [route, hub] of [
     ["src/app/procedures/hyperhidrosis-treatment/for/[concernSlug]/page.tsx", "hyperhidrosis-treatment"],
-    ["src/app/procedures/prp-breast-lift/near/[areaSlug]/page.tsx", "prp-breast-lift"],
-    ["src/app/procedures/prp-face-lift/near/[areaSlug]/page.tsx", "prp-face-lift"],
-    ["src/app/procedures/xeomin/near/[areaSlug]/page.tsx", "xeomin"],
   ]) {
     const source = read(route);
     assert.match(source, new RegExp(`getSatellitesForHub\\("${hub}"\\)`), route);
@@ -229,64 +219,37 @@ test("hyperhidrosis pages use the hub's side-effect wording and stay conservativ
   }
 });
 
-test("near pages use the /locations drive time and never invent a local office", () => {
-  assert.match(read("src/app/locations/page.tsx"), /Typically 25–35 minutes/);
-  for (const page of serviceSatellitePages.filter((item) => item.kind === "near")) {
-    const copy = visibleCopy(page);
-    assert.ok(copy.includes(PENINSULA_DRIVE_TIME), satellitePath(page));
-    assert.ok(
-      copy.includes("There is no Newport News street address.") || copy.includes("The clinic is in Williamsburg, not Yorktown."),
-      satellitePath(page)
-    );
-    assert.ok(copy.includes("3900 Powhatan Parkway, Williamsburg, VA 23188"), satellitePath(page));
-    assert.doesNotMatch(copy, new RegExp(`${page.label}, VA 23\\d{3}`), `${satellitePath(page)} invented a local address`);
-  }
-});
-
-test("PRP Breast Lift near pages pass the hub's unsupported-claim detectors and keep the not-surgery framing", () => {
-  type ClaimClass = { name: string; expression: { test: (value: string) => boolean } };
-  const classes = unsupportedPrpBreastClaimClasses as ClaimClass[];
-  assert.ok(classes.length >= 5);
-  // The detectors can fail (sanity check on one known-bad sentence).
-  assert.ok(classes.some((claim) => claim.expression.test("PRP is injected into breast tissue.")));
-  for (const page of serviceSatellitePages.filter((item) => item.hubSlug === "prp-breast-lift")) {
-    const copy = visibleCopy(page);
-    for (const claim of classes) {
-      assert.equal(claim.expression.test(copy), false, `${satellitePath(page)} contains unsupported ${claim.name}`);
-    }
-    assert.ok(copy.includes("is not mastopexy, implants, or fat transfer"), satellitePath(page));
-    assert.ok(copy.includes("does not promise a cosmetic result"), satellitePath(page));
-    assert.doesNotMatch(copy, /blood|plasma|platelet|inject|needle/i, satellitePath(page));
-  }
-  // The hub's satellite grid also renders on the breast hub.
-  const group = getHubSatelliteGroup("prp-breast-lift");
-  assert.ok(group);
-  const gridCopy = [group.eyebrow, group.heading, group.intro, ...group.links.flatMap((link) => [link.label, link.description])].join(" ");
-  for (const claim of classes) assert.equal(claim.expression.test(gridCopy), false, `breast hub grid: ${claim.name}`);
-});
-
-test("PRP Face Lift near pages describe Xeomin® plus the PRP Facial, non-surgical, results vary", () => {
-  for (const page of serviceSatellitePages.filter((item) => item.hubSlug === "prp-face-lift")) {
-    const copy = visibleCopy(page);
-    assert.match(copy, /Xeomin® for movement lines and the PRP Facial/);
-    assert.match(copy, /not a surgical face lift/);
-    assert.match(copy, /results vary/i);
-  }
-});
-
-test("facials: PRP Facial hub links the HydraFacial guide, and the guide links back and is indexable", () => {
+test("retired pages: the alternatives posts are gone, nothing links to them, and every retired URL redirects once", async () => {
   const hubRoute = read("src/app/procedures/[slug]/page.tsx");
-  assert.match(
-    hubRoute,
-    /"prp-facial": \[[^\]]*\{ href: "\/blog\/hydrafacial-alternatives-in-williamsburg-va", label: "HydraFacial alternatives in Williamsburg" \}/
+  for (const [source] of RETIRED_ALTERNATIVES_POSTS) {
+    const slug = source.replace("/blog/", "");
+    assert.equal(existsSync(join(ROOT, `src/markdown/${slug}.mdx`)), false, `${slug}.mdx still exists`);
+    assert.doesNotMatch(hubRoute, new RegExp(source), `the procedure page still links ${source}`);
+  }
+  for (const route of ["prp-breast-lift/near", "prp-face-lift/near", "xeomin/near", "blomdahl-ear-piercing/near"]) {
+    assert.equal(existsSync(join(ROOT, `src/app/procedures/${route}`)), false, `src/app/procedures/${route} still exists`);
+  }
+  // The retired near data and the redirect list agree.
+  assert.deepEqual(
+    retiredNearSatellitePages.map(satellitePath).sort(),
+    RETIRED_NEAR_PAGES.map(([source]) => source).filter((source) => !source.includes("blomdahl")).sort()
   );
-  const post = read("src/markdown/hydrafacial-alternatives-in-williamsburg-va.mdx");
-  assert.match(post, /\[PRP Facial in Williamsburg\]\(\/procedures\/prp-facial\)/);
-  assert.match(post, /^\s*published: true,$/m);
-  assert.doesNotMatch(post, /noindex/i);
-  // Published posts are in the sitemap (sitemap.ts maps getPublishedBlogPosts) and indexable (robots only when unpublished).
-  assert.match(read("src/app/sitemap.ts"), /\.\.\.articles\.map\(/);
-  assert.match(read("src/app/blog/[slug]/page.tsx"), /robots: metadata\.published \? undefined : \{ index: false, follow: false \}/);
+  const { default: config } = await import("../../next.config.mjs");
+  const redirects: Array<{ source: string; destination: string; has?: unknown[] }> = await (config.redirects?.() ?? Promise.resolve([]));
+  const pathRedirects = redirects.filter((redirect) => !redirect.has);
+  for (const [source, destination] of [...RETIRED_ALTERNATIVES_POSTS, ...RETIRED_NEAR_PAGES]) {
+    const hits = pathRedirects.filter((redirect) => pathToRegexp(redirect.source, [], { sensitive: false, delimiter: "/" }).test(source));
+    assert.ok(hits.length >= 1, `${source} is not redirected`);
+    // First match wins in Next.js: it must be the intended destination, and that destination must not redirect again.
+    assert.equal(hits[0].destination, destination, source);
+    const again = pathRedirects.filter((redirect) => pathToRegexp(redirect.source, [], { sensitive: false, delimiter: "/" }).test(destination));
+    assert.deepEqual(again, [], `${destination} redirects again (chain)`);
+  }
+  // Nothing redirects to a retired URL any more (no two-hop chains through them).
+  const retired = new Set([...RETIRED_ALTERNATIVES_POSTS, ...RETIRED_NEAR_PAGES].map(([source]) => source));
+  for (const redirect of pathRedirects) {
+    assert.equal(retired.has(redirect.destination), false, `${redirect.source} still points at retired ${redirect.destination}`);
+  }
 });
 
 test("insurance: the hyperhidrosis hub answers it once (the clinic does not bill insurance, per Austin 2026-11-05); satellites stay silent", () => {
@@ -312,58 +275,3 @@ const sentences = (text: string) =>
       .filter((sentence) => sentence.length > 20)
   );
 
-test("Newport News and Yorktown pages for each service are substantively distinct (< 60% shared sentences)", () => {
-  for (const hub of ["prp-breast-lift", "prp-face-lift", "xeomin"] as const) {
-    const [first, second] = serviceSatellitePages.filter((page) => page.hubSlug === hub);
-    assert.ok(first && second, hub);
-    const a = sentences(visibleCopy(first));
-    const b = sentences(visibleCopy(second));
-    const shared = [...a].filter((sentence) => b.has(sentence)).length;
-    const ratio = shared / Math.min(a.size, b.size);
-    assert.ok(ratio < 0.6, `${hub}: ${shared}/${Math.min(a.size, b.size)} sentences shared (${(ratio * 100).toFixed(0)}%)`);
-    for (const page of [first, second]) {
-      const other = page === first ? b : a;
-      const own = sentences(visibleCopy(page));
-      const uniqueWords = [...own].filter((sentence) => !other.has(sentence)).join(" ").split(/\s+/).length;
-      assert.ok(uniqueWords >= 150, `${satellitePath(page)} has ${uniqueWords} unique words`);
-    }
-  }
-});
-
-test("Xeomin near pages: Botox also offered at the same price, label wording, risks, off-label lip flip, trademark note", () => {
-  const pages = serviceSatellitePages.filter((item) => item.hubSlug === "xeomin");
-  assert.deepEqual(pages.map((page) => page.slug).sort(), ["newport-news-va", "yorktown-va"]);
-  for (const page of pages) {
-    const copy = visibleCopy(page);
-    const path = satellitePath(page);
-    assert.match(copy, /Williamsburg Med Spa offers both, priced the same/, path);
-    assert.match(page.metaDescription, /We also offer Botox®, priced the same/, path);
-    assert.deepEqual(findFalseBotoxClaims(path, copy + page.metaTitle + page.metaDescription), [], path);
-    assert.match(copy, /Units are not interchangeable/, path);
-    assert.ok(copy.includes(XEOMIN_SIDE_EFFECTS) && copy.includes(XEOMIN_SEEK_HELP), path);
-    assert.ok(copy.includes(XEOMIN_LIP_FLIP_OFF_LABEL), path);
-    assert.equal(page.footnote, XEOMIN_TRADEMARK_NOTE, path);
-    // Xeomin is sold in credit blocks: the title says "from", never a flat price.
-    assert.match(page.metaTitle, /, from \$250$/, path);
-    for (const concern of xeominConcernPages) {
-      assert.ok(getSatelliteLinks(page).some((item) => item.href === concern.path), `${path} lacks ${concern.path}`);
-    }
-    assert.doesNotMatch(copy, /\b(?:best|guarantee[ds]?|permanent|cheapest)\b/i, path);
-    for (const link of [XEOMIN_HUB_PATH, XEOMIN_COST_PATH, "/procedures/xeomin"]) {
-      assert.ok(getSatelliteLinks(page).some((item) => item.href === link), `${path} lacks ${link}`);
-    }
-  }
-  // The Yorktown note quotes the last sentence of the /procedures/xeomin FAQ; pin it so an FAQ edit cannot change it silently.
-  const yorktown = pages.find((page) => page.slug === "yorktown-va");
-  assert.ok(
-    yorktown && visibleCopy(yorktown).includes("If you have had Botox® before, Jenny plans your Xeomin dose from your treatment goals, anatomy, and prior response.")
-  );
-  // The hub grid on /procedures/xeomin and /procedures/botox never calls Xeomin a one-visit price.
-  for (const hub of ["xeomin", "botox"]) {
-    const group = getHubSatelliteGroup(hub);
-    assert.ok(group, hub);
-    assert.doesNotMatch(group.intro, /one-visit/, hub);
-    assert.match(group.intro, /credit-block pricing/, hub);
-  }
-  assert.match(read("src/views/service-satellite-page.tsx"), /\{page\.footnote && <p[^>]*>\{page\.footnote\}<\/p>\}/);
-});

@@ -156,9 +156,6 @@ export default function WilliamsburgLocationPage() {
             <Link href="/procedures/blomdahl-ear-piercing">Medical Ear Piercing</Link>
           </Button>
           <Button asChild size="lg" variant="outline">
-            <Link href="/procedures/blomdahl-ear-piercing/near/williamsburg-va">Williamsburg piercing visit notes</Link>
-          </Button>
-          <Button asChild size="lg" variant="outline">
             <Link href="/procedures/hyperhidrosis-treatment">Hyperhidrosis Treatment</Link>
           </Button>
         </div>
