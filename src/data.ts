@@ -1416,7 +1416,7 @@ export const procedures = [
       {
         question: "Are there any side effects?",
         answer:
-          "Common side effects are mild and can include temporary redness, swelling, or bruising at the injection sites. Serious side effects are rare.",
+          "Common side effects can include temporary redness, swelling, tenderness, or bruising at the injection sites. On the Xeomin® label, bruising at the injection site is the most common side effect for upper facial lines. Get medical help right away if you have trouble swallowing, speaking, or breathing after treatment. These problems can happen hours to weeks after an injection. Your consultation includes a review of risks, contraindications, and warning signs.",
       },
     ],
   },
@@ -1790,10 +1790,10 @@ export const procedures = [
         `Xeomin® is our wrinkle relaxer, a Botox® alternative for frown lines, forehead lines, and crow's feet. ${formatUsdShort(25000)} cash per credit block (${cardPriceLabel(25000)} card).`,
     },
     description:
-      "Xeomin® (incobotulinumtoxinA) is the clinic's wrinkle relaxer and a Botox® alternative. It is a botulinum toxin type A injectable used to soften dynamic expression lines in areas such as forehead lines, frown lines, crow's feet, lip flip zones, bunny lines, and selected lower-face movement patterns. Williamsburg Med Spa does not offer Botox® brand. Xeomin treatment is planned around muscle movement, facial balance, and realistic follow-up timing so results look refreshed rather than frozen.",
+      "Xeomin® (incobotulinumtoxinA) is the clinic's wrinkle relaxer and a Botox® alternative. It is a botulinum toxin type A injectable approved to temporarily soften moderate to severe forehead lines, frown lines, and crow's feet in adults. Lip flip zones, bunny lines, and lower-face areas are off-label uses; Jenny reviews whether they fit you at a consultation. Williamsburg Med Spa does not offer Botox® brand. Xeomin treatment is planned around muscle movement, facial balance, and realistic follow-up timing so results look refreshed rather than frozen.",
     headline: "Xeomin injections planned for subtle, natural-looking movement.",
     subline:
-      "Xeomin can treat forehead lines, frown lines, crow's feet, lip flip concerns, bunny lines, and select lower-face areas with a conservative dosing approach.",
+      "Xeomin is FDA-approved for adults to temporarily improve the look of moderate to severe frown lines, forehead lines, and crow's feet. Other areas, such as a lip flip or bunny lines, are off-label; Jenny reviews whether they fit you at a consultation.",
     image: "/procedure/xeomin-brow-expression-closeup.webp",
     price: `${formatUsdShort(25000)} credit blocks · ${cashCardLabel(25000)}`,
     // programmatic SEO copy
@@ -1806,13 +1806,13 @@ export const procedures = [
         emoji: "🌟",
         benefit: "Wrinkle Reduction",
         description:
-          "Xeomin effectively reduces the appearance of fine lines and wrinkles, especially in the forehead region.",
+          "Xeomin temporarily softens the look of moderate to severe frown lines, forehead lines, and crow's feet.",
       },
       {
         emoji: "🛡",
-        benefit: "Prevents New Wrinkle Formation",
+        benefit: "Planned Around Your Movement",
         description:
-          "Regular Xeomin treatments can prevent the formation of new wrinkles by limiting muscle contractions.",
+          "Jenny maps the muscles behind each line and talks through how much movement you want to keep.",
       },
       {
         emoji: "⏳",
@@ -1821,9 +1821,9 @@ export const procedures = [
       },
       {
         emoji: "💉",
-        benefit: "No Downtime",
+        benefit: "No Surgical Downtime",
         description:
-          "Post-treatment, patients can immediately return to their daily activities with no necessary recovery period.",
+          "Most people return to their usual day after treatment. Jenny reviews aftercare and warning signs before you leave.",
       },
     ],
     ailmentsHeadline:
@@ -1871,7 +1871,7 @@ export const procedures = [
       },
       {
         title: "Brow Lift",
-        description: "Get a non-surgical brow lift and achieve a more alert appearance with Xeomin.",
+        description: "An off-label, non-surgical brow shaping approach with Xeomin for a more alert look, planned at a consultation.",
         blog_post_title: "Achieve a Natural Brow Lift with Xeomin",
         blog_post_slug: "achieve-a-natural-brow-lift-with-xeomin",
         slug: "brow-lift",
@@ -1892,14 +1892,6 @@ export const procedures = [
         blog_post_slug: "reduce-excessive-sweating-with-xeomin",
         slug: "hyperhidrosis",
         tag: "uncommon",
-      },
-      {
-        title: "Migraines",
-        description: "Reduce the frequency and severity of migraines through targeted Xeomin injections.",
-        blog_post_title: "Managing Migraines Effectively with Xeomin",
-        blog_post_slug: "managing-migraines-effectively-with-xeomin",
-        slug: "migraines",
-        tag: "experimental",
       },
       {
         title: "Smoker's Lines",
@@ -1927,7 +1919,7 @@ export const procedures = [
       },
       {
         title: "Bunny Lines",
-        description: "Target the horizontal wrinkles that appear when scrunching your nose.",
+        description: "An off-label use of Xeomin for the lines that appear when scrunching your nose, planned at a consultation.",
         blog_post_title: "Smoothing Bunny Lines with Xeomin",
         blog_post_slug: "smoothing-bunny-lines-with-xeomin",
         slug: "bunny-lines",
@@ -2046,7 +2038,7 @@ export const procedures = [
     ailments: [
       {
         title: "Underarm Sweating",
-        description: "Reduce underarm sweat concerns that interfere with social and professional settings.",
+        description: "Discuss treatment for underarm sweating when it affects social or work settings.",
         blog_post_title: "How Xeomin Can Reduce Underarm Sweating",
         blog_post_slug: "how-xeomin-can-reduce-underarm-sweating",
         slug: "underarm-sweating",
@@ -2063,7 +2055,7 @@ export const procedures = [
       {
         title: "Sweaty Feet",
         description:
-          "Take confident steps without worrying about foot odor or moisture. Enjoy comfortable, drier feet.",
+          "Discuss treatment for sweaty feet when moisture affects your shoes, workouts, or comfort.",
         blog_post_title: "How to Get Rid of Sweaty Feet with Xeomin",
         blog_post_slug: "how-to-get-rid-of-sweaty-feet-with-xeomin",
         slug: "sweaty-feet",
@@ -2079,7 +2071,7 @@ export const procedures = [
       },
       {
         title: "Scalp (Scalp Hyperhidrosis)",
-        description: "Control excessive sweating in the scalp area for a more comfortable experience.",
+        description: "Discuss treatment for scalp sweating when it affects your hair, comfort, or day.",
         blog_post_title: "Tackle Scalp Sweating with Xeomin",
         blog_post_slug: "tackle-scalp-sweating-with-xeomin",
         slug: "scalp-hyperhidrosis",
@@ -2087,7 +2079,7 @@ export const procedures = [
       },
       {
         title: "Groin (Inguinal Hyperhidrosis)",
-        description: "Reduce unwanted moisture and discomfort in the groin area.",
+        description: "Discuss treatment for groin sweating when moisture causes discomfort.",
         blog_post_title: "Reduce Groin Sweating with Xeomin",
         blog_post_slug: "reduce-groin-sweating-with-xeomin",
         slug: "groin-hyperhidrosis",
@@ -2095,7 +2087,7 @@ export const procedures = [
       },
       {
         title: "Back (Dorsal Hyperhidrosis)",
-        description: "Reduce excessive back sweating when it affects clothing, comfort, or daily confidence.",
+        description: "Discuss treatment for back sweating when it affects clothing, comfort, or daily confidence.",
         blog_post_title: "Reduce Back Sweating with Xeomin",
         blog_post_slug: "reduce-back-sweating-with-xeomin",
         slug: "back-hyperhidrosis",
@@ -2142,7 +2134,7 @@ export const procedures = [
       {
         question: "Are there any side effects?",
         answer:
-          "Temporary injection-site tenderness, bruising, or localized weakness can happen. Jenny reviews medical history, treatment area, and risk profile before recommending care.",
+          "Temporary injection-site tenderness, bruising, or localized weakness can happen. Get medical help right away if you have trouble swallowing, speaking, or breathing after treatment. These problems can happen hours to weeks after an injection. Jenny reviews medical history, treatment area, and risk profile before recommending care.",
       },
     ],
   },

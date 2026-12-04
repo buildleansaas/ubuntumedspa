@@ -299,3 +299,24 @@ test("Xeomin label safety copy: both toxin pages name the most common side effec
     assert.doesNotMatch(answer, /side effects are mild/i, slug);
   }
 });
+
+test("PRP Face Lift and hyperhidrosis hub FAQs carry the boxed-warning seek-help line; no migraine claim (#199)", () => {
+  for (const slug of ["prp-face-lift", "hyperhidrosis-treatment"]) {
+    const answer = procedures.find((procedure) => procedure.slug === slug)?.faqs.find((faq) => faq.question === "Are there any side effects?")?.answer ?? "";
+    assert.match(answer, /Get medical help right away if you have trouble swallowing, speaking, or breathing after treatment\. These problems can happen hours to weeks after an injection\./, slug);
+    assert.doesNotMatch(answer, /side effects are mild|serious side effects are rare/i, slug);
+  }
+  const xeomin = procedures.find((procedure) => procedure.slug === "xeomin");
+  assert.equal(xeomin?.ailments?.some((ailment) => /migraine/i.test(ailment.title)), false, "migraine is not a XEOMIN indication");
+});
+
+test("Xeomin and sweating GBP posts carry the full boxed-warning line, and no safety copy calls the risks rare (#199)", async () => {
+  const { GBP_POSTS } = await import("../config/gbp-posts");
+  for (const slug of ["why-we-use-xeomin", "hyperhidrosis-treatment"]) {
+    const post = GBP_POSTS.find((item: { slug: string }) => item.slug === slug);
+    assert.ok(post, slug);
+    assert.ok(post.body.includes(XEOMIN_SEEK_HELP), `${slug} is missing the seek-help line`);
+  }
+  assert.doesNotMatch(XEOMIN_SIDE_EFFECTS, /\brare\b/i);
+  for (const post of GBP_POSTS) assert.doesNotMatch(post.body, /rare but serious|side effects are mild/i, post.slug);
+});
