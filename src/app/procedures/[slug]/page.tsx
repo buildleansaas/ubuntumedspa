@@ -116,7 +116,6 @@ const relatedProcedureLinks: Record<string, Array<{ href: string; label: string 
   "prp-facial": [
     { href: "/procedures/microneedling-with-prp", label: "microneedling with PRP" },
     { href: "/procedures/prp-face-lift", label: "PRP Face Lift" },
-    { href: "/blog/hydrafacial-alternatives-in-williamsburg-va", label: "HydraFacial alternatives in Williamsburg" },
   ],
   "microneedling-with-prp": [
     { href: "/procedures/prp-facial", label: "PRP Facial" },
@@ -319,9 +318,6 @@ export default async function ProcedurePage(props: { params: Promise<{ slug: str
                   ["Re-Piercing", "/procedures/blomdahl-ear-piercing/for/re-piercing"],
                   ["Blomdahl vs Mall", "/blog/medical-ear-piercing-vs-mall-piercing"],
                   ["Aftercare", "/blog/ear-piercing-aftercare-williamsburg-va"],
-                  ["Williamsburg", "/procedures/blomdahl-ear-piercing/near/williamsburg-va"],
-                  ["Yorktown", "/procedures/blomdahl-ear-piercing/near/yorktown-va"],
-                  ["Newport News", "/procedures/blomdahl-ear-piercing/near/newport-news-va"],
                 ].map(([label, href]) => (
                   <Link key={href} href={href} className={HERO_LINK}>
                     {label}
@@ -727,13 +723,15 @@ export default async function ProcedurePage(props: { params: Promise<{ slug: str
         <Section>
           <SectionHeader
             title="Plan around your route"
-            intro="Start with the local page closest to your visit for directions, expectations, and family planning notes."
+            intro="Every visit is at our Williamsburg office. Directions and drive notes for each part of the Peninsula:"
           />
           <div className={`${AFTER_HEADER} ${CARD_GRID}`}>
+            {/* 2026-12-04: the town-name piercing pages were retired (src/config/cleanup-redirects.mjs); these cards
+                go to the location pages, which carry the directions. */}
             {[
-              ["Williamsburg", "/procedures/blomdahl-ear-piercing/near/williamsburg-va"],
-              ["Yorktown", "/procedures/blomdahl-ear-piercing/near/yorktown-va"],
-              ["Newport News", "/procedures/blomdahl-ear-piercing/near/newport-news-va"],
+              ["Williamsburg", "/locations/williamsburg-va"],
+              ["Yorktown", "/locations/yorktown-va"],
+              ["Newport News", "/locations/newport-news-va"],
             ].map(([label, href]) => (
               <Link key={href} href={href} className={`group ${CARD} ${CARD_LINK} flex-row items-center justify-between`}>
                 <span className={CARD_TITLE}>{label}</span>

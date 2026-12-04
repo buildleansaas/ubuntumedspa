@@ -67,7 +67,7 @@ export const localServiceAreas: LocalServiceArea[] = [
   {
     name: "Williamsburg",
     slug: "williamsburg-va",
-    status: "published",
+    status: "draft",
     tier: 1,
     hasLocationPage: true,
     serviceAreaLabel: "Williamsburg, VA",
@@ -153,7 +153,7 @@ export const localServiceAreas: LocalServiceArea[] = [
   {
     name: "Yorktown",
     slug: "yorktown-va",
-    status: "published",
+    status: "draft",
     tier: 1,
     hasLocationPage: true,
     serviceAreaLabel: "Yorktown, VA",
@@ -196,7 +196,7 @@ export const localServiceAreas: LocalServiceArea[] = [
   {
     name: "Newport News",
     slug: "newport-news-va",
-    status: "published",
+    status: "draft",
     tier: 1,
     hasLocationPage: true,
     serviceAreaLabel: "Newport News, VA",
@@ -571,6 +571,7 @@ export const localServiceAreas: LocalServiceArea[] = [
   },
 ];
 
+// 2026-12-04: every town-name piercing page is a draft; the URLs redirect to the piercing page (src/config/cleanup-redirects.mjs).
 export const publishedEarPiercingAreas = localServiceAreas.filter((area) => area.status === "published");
 
 export const locationIndexAreas = localServiceAreas.filter((area) => area.hasLocationPage);

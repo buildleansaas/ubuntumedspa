@@ -2,6 +2,7 @@ import addMDX from "@next/mdx";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 
+import { CLEANUP_REDIRECTS } from "./src/config/cleanup-redirects.mjs";
 import { REMOVED_URL_REDIRECTS } from "./src/config/removed-redirects.mjs";
 
 /** @type {import("next").NextConfig} */
@@ -166,7 +167,7 @@ const nextConfig = {
       },
       {
         source: "/procedures/blohmdahl-ear-piercing/near/:areaSlug",
-        destination: "/procedures/blomdahl-ear-piercing/near/:areaSlug",
+        destination: "/procedures/blomdahl-ear-piercing",
         permanent: true,
       },
       // 2026-10 consolidation: fold thin or duplicate pages into one owner per intent.
@@ -181,13 +182,13 @@ const nextConfig = {
         ["/procedures/blomdahl-ear-piercing/for/babies", "/procedures/blomdahl-ear-piercing/for/children"],
         ["/blog/hypoallergenic-ear-piercing-sensitive-skin", "/procedures/blomdahl-ear-piercing/for/sensitive-ears"],
         ["/blog/ear-re-piercing-williamsburg-va", "/procedures/blomdahl-ear-piercing/for/re-piercing"],
-        ["/procedures/blomdahl-ear-piercing/near/james-city-county-va", "/procedures/blomdahl-ear-piercing/near/williamsburg-va"],
-        ["/procedures/blomdahl-ear-piercing/near/toano-va", "/procedures/blomdahl-ear-piercing/near/williamsburg-va"],
-        ["/procedures/blomdahl-ear-piercing/near/norge-va", "/procedures/blomdahl-ear-piercing/near/williamsburg-va"],
-        ["/procedures/blomdahl-ear-piercing/near/lightfoot-va", "/procedures/blomdahl-ear-piercing/near/williamsburg-va"],
-        ["/procedures/blomdahl-ear-piercing/near/new-town-va", "/procedures/blomdahl-ear-piercing/near/williamsburg-va"],
-        ["/procedures/blomdahl-ear-piercing/near/kingsmill-va", "/procedures/blomdahl-ear-piercing/near/williamsburg-va"],
-        ["/procedures/blomdahl-ear-piercing/near/fords-colony-va", "/procedures/blomdahl-ear-piercing/near/williamsburg-va"],
+        ["/procedures/blomdahl-ear-piercing/near/james-city-county-va", "/procedures/blomdahl-ear-piercing"],
+        ["/procedures/blomdahl-ear-piercing/near/toano-va", "/procedures/blomdahl-ear-piercing"],
+        ["/procedures/blomdahl-ear-piercing/near/norge-va", "/procedures/blomdahl-ear-piercing"],
+        ["/procedures/blomdahl-ear-piercing/near/lightfoot-va", "/procedures/blomdahl-ear-piercing"],
+        ["/procedures/blomdahl-ear-piercing/near/new-town-va", "/procedures/blomdahl-ear-piercing"],
+        ["/procedures/blomdahl-ear-piercing/near/kingsmill-va", "/procedures/blomdahl-ear-piercing"],
+        ["/procedures/blomdahl-ear-piercing/near/fords-colony-va", "/procedures/blomdahl-ear-piercing"],
         ["/locations/toano-va", "/locations/williamsburg-va"],
         ["/locations/norge-va", "/locations/williamsburg-va"],
         ["/locations/lightfoot-va", "/locations/williamsburg-va"],
@@ -219,6 +220,8 @@ const nextConfig = {
         ["/blog/hair-loss-got-you-down-discover-prp-your-new-ally-in-hair-restoration", "/procedures/prp-hair-restoration"],
         ["/blog/unleashing-the-power-of-the-prp-facelift-your-non-surgical-key-to-youthful-skin", "/procedures/prp-face-lift"],
       ].map(([source, destination]) => ({ source, destination, permanent: true })),
+      // 2026-12-04: retired alternatives posts and town-name service copies (src/config/cleanup-redirects.mjs).
+      ...CLEANUP_REDIRECTS.map(([source, destination]) => ({ source, destination, permanent: true })),
       // 2026-11-03 (issue #147): filler is no longer offered and Jenny's surname is now Brady.
       ...REMOVED_URL_REDIRECTS.map(([source, destination]) => ({ source, destination, permanent: true })),
     ];

@@ -715,8 +715,14 @@ const xeominNearPage = (area: NearArea): ServiceSatellitePage => ({
   footnote: XEOMIN_TRADEMARK_NOTE,
 });
 
-export const serviceSatellitePages: ServiceSatellitePage[] = [
-  ...hyperhidrosisConcernPages,
+export const serviceSatellitePages: ServiceSatellitePage[] = [...hyperhidrosisConcernPages];
+
+/**
+ * 2026-12-04: the town-name copies (PRP Breast Lift, PRP Face Lift and Xeomin near Newport News and Yorktown) were
+ * retired after the November 2026 core update. Their URLs redirect to the hub (src/config/cleanup-redirects.mjs) and
+ * their routes are gone. The data stays here only so service-satellites.test.ts can check every retired path redirects.
+ */
+export const retiredNearSatellitePages: ServiceSatellitePage[] = [
   ...NEAR_AREAS.map(breastLiftNearPage),
   ...NEAR_AREAS.map(faceLiftNearPage),
   ...NEAR_AREAS.map(xeominNearPage),

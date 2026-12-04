@@ -35,11 +35,6 @@ const serviceLinks = [
     href: "/procedures/blomdahl-ear-piercing/for/children",
     copy: "For parents planning a baby's or child's first earrings with a pediatric nurse practitioner.",
   },
-  {
-    label: "Yorktown visit notes",
-    href: "/procedures/blomdahl-ear-piercing/near/yorktown-va",
-    copy: "Driving notes for a Williamsburg piercing appointment. The service details stay on the Blomdahl page.",
-  },
 ];
 
 export default function YorktownPage() {

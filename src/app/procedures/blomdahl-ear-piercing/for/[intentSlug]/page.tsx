@@ -197,12 +197,12 @@ export default async function EarPiercingIntentPage(props: Params) {
       </section>
 
       <section className="mb-10 md:mb-14">
-        <h2 className="text-2xl md:text-3xl font-light mb-3">Nearby areas</h2>
+        <h2 className="text-2xl md:text-3xl font-light mb-3">Directions from nearby areas</h2>
         <div className="flex flex-wrap gap-2">
           {relatedAreas.map((area) => (
             <Link
               key={area.slug}
-              href={`/procedures/blomdahl-ear-piercing/near/${area.slug}`}
+              href={`/locations/${area.slug}`}
               className="text-sm text-secondary transition-colors hover:text-base-content after:ml-2 after:text-base-content/30 after:content-['·'] last:after:content-none"
             >
               {area.name}

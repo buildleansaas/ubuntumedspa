@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { URL } from "node:url";
 
+import { CLEANUP_REDIRECTS } from "../src/config/cleanup-redirects.mjs";
 import { REMOVED_FILLER_BLOG_PATHS, REMOVED_URL_REDIRECT_CHECKS } from "../src/config/removed-redirects.mjs";
 import { unsupportedPrpBreastClaimClasses } from "./lib/prp-breast-claims.mjs";
 
@@ -468,24 +469,6 @@ if (
   fail("children ear piercing page dropped the ear_piercing_children campaign");
 }
 
-const williamsburgPiercingVisit = pages.find(
-  (page) => normalizePath(page.canonicalUrl) === "/procedures/blomdahl-ear-piercing/near/williamsburg-va"
-);
-if (williamsburgPiercingVisit) {
-  const visitSnippet = readSnippet(williamsburgPiercingVisit.html);
-  if (visitSnippet.title === "Medical Ear Piercing in Williamsburg, VA | Blomdahl") {
-    fail("Williamsburg piercing visit page title still uses the hub head term");
-  }
-  if (visitSnippet.h1 === "Medical Ear Piercing in Williamsburg, VA") {
-    fail("Williamsburg piercing visit page H1 still uses the hub head term");
-  }
-  if (!/3900 Powhatan Parkway/.test(williamsburgPiercingVisit.html)) {
-    fail("Williamsburg piercing visit page does not name the clinic address");
-  }
-  if (!/href=["']\/procedures\/blomdahl-ear-piercing["']/.test(williamsburgPiercingVisit.body)) {
-    fail("Williamsburg piercing visit page does not link to the hub");
-  }
-}
 if (piercingHub && !piercingHub.html.includes("Does Blomdahl use a needle or a piercing gun?")) {
   fail("Blomdahl hub is missing the cassette versus gun FAQ");
 }
@@ -564,32 +547,6 @@ if (aftercareBlog) {
     fail("aftercare post is missing the hub booking link");
   }
 }
-for (const [path, locationPath, proof] of [
-  ["/procedures/blomdahl-ear-piercing/near/yorktown-va", "/locations/yorktown-va", "Tabb"],
-  ["/procedures/blomdahl-ear-piercing/near/newport-news-va", "/locations/newport-news-va", "Oyster Point"],
-]) {
-  const areaPage = pages.find((page) => normalizePath(page.canonicalUrl) === path);
-  if (!areaPage) {
-    fail(`piercing area page missing from sitemap: ${path}`);
-    continue;
-  }
-  if (!areaPage.html.includes(proof)) fail(`${path} is missing local proof ${proof}`);
-  if (!/3900 Powhatan Parkway/.test(areaPage.html)) fail(`${path} does not name the Williamsburg clinic`);
-  if (!new RegExp(`href=["']${locationPath}["']`).test(areaPage.body)) {
-    fail(`${path} does not link to ${locationPath}`);
-  }
-  if (!/href=["']\/procedures\/blomdahl-ear-piercing["']/.test(areaPage.body)) {
-    fail(`${path} does not link to the hub`);
-  }
-}
-if (
-  pages.some((page) => normalizePath(page.canonicalUrl) === "/procedures/blomdahl-ear-piercing/near/newport-news-va") &&
-  /Newport News, VA 23/.test(
-    pages.find((page) => normalizePath(page.canonicalUrl) === "/procedures/blomdahl-ear-piercing/near/newport-news-va")?.html || ""
-  )
-) {
-  fail("Newport News piercing page invented a Newport News street address");
-}
 
 const newportNews = pages.find((page) => normalizePath(page.canonicalUrl) === "/locations/newport-news-va")?.html || "";
 const newportNewsBody = bodyBeforeFooter(newportNews);
@@ -598,7 +555,7 @@ for (const owner of [
   "/procedures/xeomin",
   "/procedures/prp-facial",
   "/procedures/microneedling-with-prp",
-  "/procedures/blomdahl-ear-piercing/near/newport-news-va",
+  "/procedures/blomdahl-ear-piercing",
   "/consult",
   "/locations/williamsburg-va",
 ]) {
@@ -852,22 +809,6 @@ const serviceSatelliteExpectations = [
   ["/procedures/hyperhidrosis-treatment/for/underarm-sweating", "Underarm Sweating Treatment Williamsburg VA | From $1,000", "Underarm Sweating Treatment in Williamsburg, VA", [hyperhidrosisSideEffects, "$1,000 cash · $1,030.18 card/online"]],
   ["/procedures/hyperhidrosis-treatment/for/sweaty-palms", "Sweaty Palms Treatment Williamsburg VA | From $1,000", "Sweaty Palms Treatment in Williamsburg, VA", [hyperhidrosisSideEffects, "$1,000 cash · $1,030.18 card/online"]],
   ["/procedures/hyperhidrosis-treatment/for/sweaty-feet", "Sweaty Feet Treatment Williamsburg VA | From $1,000", "Sweaty Feet Treatment in Williamsburg, VA", [hyperhidrosisSideEffects, "$1,000 cash · $1,030.18 card/online"]],
-  ["/procedures/prp-breast-lift/near/newport-news-va", "PRP Breast Lift Newport News VA | Not Surgery, $1,800 Cash", "PRP Breast Lift near Newport News, VA", ["is not mastopexy, implants, or fat transfer", "does not promise a cosmetic result", "typically 25–35 minutes", "$1,800 cash · $1,854.07 card/online"]],
-  ["/procedures/prp-breast-lift/near/yorktown-va", "PRP Breast Lift Yorktown VA | Not Surgery, $1,800 Cash", "PRP Breast Lift near Yorktown, VA", ["is not mastopexy, implants, or fat transfer", "does not promise a cosmetic result", "typically 25–35 minutes", "$1,800 cash · $1,854.07 card/online"]],
-  ["/procedures/prp-face-lift/near/newport-news-va", "PRP Face Lift Newport News VA | $1,500 Cash, Non-Surgical", "PRP Face Lift near Newport News, VA", ["not a surgical face lift", "typically 25–35 minutes", "$1,500 cash · $1,545.11 card/online"]],
-  ["/procedures/prp-face-lift/near/yorktown-va", "PRP Face Lift Yorktown VA | $1,500 Cash, Non-Surgical", "PRP Face Lift near Yorktown, VA", ["not a surgical face lift", "typically 25–35 minutes", "$1,500 cash · $1,545.11 card/online"]],
-  ...["Newport News", "Yorktown"].map((area) => [
-    `/procedures/xeomin/near/${area.toLowerCase().replace(" ", "-")}-va`,
-    `Xeomin near ${area} VA | Botox® Also Offered, from $250`,
-    `Xeomin near ${area}, VA`,
-    [
-      "Williamsburg Med Spa offers both, priced the same",
-      "typically 25–35 minutes",
-      "$250 per credit block cash · $257.78 card/online",
-      "Get medical help right away if you have trouble swallowing, speaking, or breathing",
-      "Botox® is a registered trademark of Allergan",
-    ],
-  ]),
 ];
 for (const [path, expectedTitle, expectedH1, required] of serviceSatelliteExpectations) {
   const page = pages.find((candidate) => normalizePath(candidate.canonicalUrl) === path);
@@ -897,24 +838,23 @@ for (const [path, expectedTitle, expectedH1, required] of serviceSatelliteExpect
   const hubPage = pages.find((candidate) => normalizePath(candidate.canonicalUrl) === hub);
   if (hubPage && !new RegExp(`href=["']${path}["']`).test(hubPage.body)) fail(`${hub} does not link to its satellite ${path}`);
 }
-const prpFacialHub = pages.find((page) => normalizePath(page.canonicalUrl) === "/procedures/prp-facial");
-if (prpFacialHub && !/href=["']\/blog\/hydrafacial-alternatives-in-williamsburg-va["'][^>]*>HydraFacial alternatives in Williamsburg</.test(prpFacialHub.body)) {
-  fail("PRP Facial hub does not link to the HydraFacial alternatives guide");
+// 2026-12-04: retired pages (alternatives posts, town-name service copies) are out of the sitemap and redirect
+// (checked with consolidatedRedirects below); no served page links to them.
+const retiredPaths = new Set(CLEANUP_REDIRECTS.map(([source]) => source));
+for (const url of sitemapUrls) {
+  if (retiredPaths.has(normalizePath(url))) fail(`sitemap still lists retired page ${normalizePath(url)}`);
 }
-const hydrafacialGuide = pages.find(
-  (page) => normalizePath(page.canonicalUrl) === "/blog/hydrafacial-alternatives-in-williamsburg-va"
-);
-if (!hydrafacialGuide) fail("HydraFacial alternatives guide missing from sitemap");
-if (hydrafacialGuide && !/href=["']\/procedures\/prp-facial["'][^>]*>PRP Facial in Williamsburg</.test(hydrafacialGuide.body)) {
-  fail('HydraFacial alternatives guide does not link to PRP Facial with "PRP Facial in Williamsburg"');
+for (const page of pages) {
+  for (const href of extractAll(page.html, /href=["']([^"']+)["']/g)) {
+    if (href.startsWith("/") && retiredPaths.has(normalizePath(href))) fail(`${normalizePath(page.canonicalUrl)} links to retired ${href}`);
+  }
 }
-if (hydrafacialGuide && /noindex/i.test(hydrafacialGuide.html)) fail("HydraFacial alternatives guide is noindexed");
 
 const consolidatedRedirects = [
   ["/blog/baby-ear-piercing-williamsburg-va", "/procedures/blomdahl-ear-piercing/for/children"],
   ["/blog/ear-piercing-cost-williamsburg-va", "/procedures/blomdahl-ear-piercing"],
   ["/blog/medical-ear-piercing-in-williamsburg-va-blohmdahl", "/procedures/blomdahl-ear-piercing"],
-  ["/procedures/blomdahl-ear-piercing/near/fords-colony-va", "/procedures/blomdahl-ear-piercing/near/williamsburg-va"],
+  ["/procedures/blomdahl-ear-piercing/near/fords-colony-va", "/procedures/blomdahl-ear-piercing"],
   ["/locations/toano-va", "/locations/williamsburg-va"],
   ["/locations/fords-colony-va", "/locations/williamsburg-va"],
   ["/procedures/botox/near/williamsburg-va", "/procedures/botox"],
@@ -937,6 +877,8 @@ const consolidatedRedirects = [
   ["/procedures/male-intimacy-prp-protocols", "/procedures/pe-shot"],
   // Issue #147: removed filler URLs and the old staff slug.
   ...REMOVED_URL_REDIRECT_CHECKS,
+  // 2026-12-04: retired alternatives posts and town-name service copies.
+  ...CLEANUP_REDIRECTS,
 ];
 const assetRedirects = [
   ["/procedure/o-shot/womens-intimate-wellness-lifestyle.webp", "/procedure/oh-shot/womens-intimate-wellness-lifestyle.webp"],
@@ -1154,14 +1096,10 @@ if (!/There is no Newport News street address/.test(newportNews)) {
 if (!/Med spa Newport News/i.test(newportNewsSnippet.description) || !/Botox/.test(newportNewsSnippet.description) || !/typically drive 25–35 minutes/.test(newportNewsSnippet.description)) {
   fail('Newport News meta does not target med spa and Botox, or drops "typically drive 25–35 minutes" (the drive time on /locations)');
 }
-// The Hydrafacial note lives in the search answers section; the footer and treatment grid also link PRP Facial.
+// 2026-12-04: the homepage covers only treatments the clinic offers; the Hydrafacial and dermal filler sections are gone.
 const homeSearchAnswers = home.match(/<section\b[^>]*data-search-answers[\s\S]*?<\/section>/i)?.[0] || "";
 if (!homeSearchAnswers) fail("homepage is missing the [data-search-answers] section");
-if (!/does not offer Hydrafacial/.test(homeSearchAnswers)) fail("homepage does not disambiguate Hydrafacial");
-if (!/href=["']\/procedures\/prp-facial["']/.test(homeSearchAnswers)) fail("homepage Hydrafacial note does not link to PRP Facial");
-if (!/href=["']\/blog\/hydrafacial-alternatives-in-williamsburg-va["']/.test(homeSearchAnswers)) {
-  fail("homepage Hydrafacial note does not link to the alternatives guide");
-}
+if (/Hydrafacial|dermal fillers in Williamsburg/i.test(homeSearchAnswers)) fail("homepage still has a section about a treatment the clinic does not offer");
 const ohShot = pages.find((page) => normalizePath(page.canonicalUrl) === "/procedures/oh-shot");
 if (!ohShot) fail("OH-Shot owner missing from sitemap");
 if (ohShot && !readSnippet(ohShot.html).title.includes("OH-Shot")) fail("OH-Shot title dropped the OH-Shot name");
