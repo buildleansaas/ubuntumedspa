@@ -1074,6 +1074,10 @@ if (botoxParty && readSnippet(botoxParty.html).title.startsWith("Botox Parties i
 if (botoxParty && !/href=["']\/procedures\/xeomin["']/.test(botoxParty.body)) {
   fail("wrinkle relaxer party page does not link to the Xeomin owner");
 }
+// #195 renamed OH-Shot and Pe-Shot; the old visible names must not come back (slugs and URLs are lower-case).
+for (const page of pages) {
+  if (/\bOH-Shot\b|\bPe-Shot\b/.test(getVisibleText(page.html))) fail(`${normalizePath(page.canonicalUrl)} shows the old OH-Shot/Pe-Shot name`);
+}
 // PR #198 (2026-12-04): the clinic uses only Xeomin. No sitemap page's visible text may say it offers Botox®
 // (#188 did, 2026-11-20 to 12-04). Source files are covered more fully by src/lib/botox-honesty.test.ts.
 const BOTOX_OFFER_PATTERNS = [
@@ -1170,8 +1174,8 @@ if (termsPage) {
     "(804) 738-9483",
     "not a diagnosis",
     "does not add a cancellation fee",
-    "Feminine Intimacy Protocol",
-    "Male Intimacy Protocol",
+    // The footer shows both names on every page, so require the terms sentence itself.
+    "Feminine Intimacy Protocol and Male Intimacy Protocol are the names used for those PRP services at this clinic.",
   ]) {
     if (!termsText.includes(required)) fail(`terms page missing ${required}`);
   }
