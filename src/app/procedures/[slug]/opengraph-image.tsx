@@ -1,4 +1,5 @@
 import { procedures } from "data";
+import { procedureSocialPhotos } from "config/social-photos";
 import { createOpenGraphImage } from "lib/createOpenGraphImage";
 import { generateParagraph } from "./get-seo";
 
@@ -14,5 +15,6 @@ export default async function Image({ params }: { params: { slug: string } }) {
   return createOpenGraphImage({
     title,
     description,
+    photos: procedureSocialPhotos(params.slug),
   });
 }

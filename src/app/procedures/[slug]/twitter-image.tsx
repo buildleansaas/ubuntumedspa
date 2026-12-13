@@ -1,4 +1,5 @@
 import { procedures } from "data";
+import { procedureSocialPhotos } from "config/social-photos";
 import { createTwitterImage } from "lib/createTwitterImage";
 import { generateParagraph } from "./get-seo";
 
@@ -15,5 +16,6 @@ export default async function Image({ params }: { params: { slug: string } }) {
   return createTwitterImage({
     title,
     description,
+    photos: procedureSocialPhotos(params.slug),
   });
 }

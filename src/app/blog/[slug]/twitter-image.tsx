@@ -1,10 +1,11 @@
+import { blogSocialPhotos } from "config/social-photos";
 import { createTwitterImage } from "lib/createTwitterImage";
 import { getPostData } from "./getPostData";
 
 export const alt = async ({ params }: { params: { slug: string } }) => {
   const { metadata } = await getPostData(params.slug);
   const { title } = metadata;
-  return `${title}: Williamsburg Med Spa share card with the disco pineapple logo`;
+  return `${title}: Williamsburg Med Spa share card with real photos`;
 };
 
 export default async function Image({ params }: { params: { slug: string } }) {
@@ -13,5 +14,6 @@ export default async function Image({ params }: { params: { slug: string } }) {
   return createTwitterImage({
     title,
     description,
+    photos: blogSocialPhotos(params.slug),
   });
 }
