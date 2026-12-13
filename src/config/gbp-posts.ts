@@ -1,6 +1,6 @@
 import { COMMERCE_CATALOG_BY_SLUG, EAR_PIERCING_PRICES } from "config/commerce-catalog";
 import { cardPriceLabel, formatUsdShort } from "lib/price";
-import type { GbpArt } from "lib/gbp-art";
+import type { SocialPhotoSet } from "config/social-photos";
 import { GOOGLE_REVIEW_URL } from "lib/seo";
 
 /**
@@ -30,8 +30,10 @@ export type GbpPost = {
   kicker?: string;
   title: string;
   subtitle: string;
-  /** Spot illustration from lib/gbp-art; trust posts use Jenny's photo instead. */
-  art?: GbpArt;
+  /** Real clinic photos beside the title (config/social-photos.ts). */
+  photos: SocialPhotoSet;
+  /** Trailing words of the title set in italic accent color on the image. */
+  accent?: string;
   /** Price chip on the image, built from the catalog. */
   priceLine?: string;
   body: string;
@@ -71,7 +73,8 @@ export const GBP_POSTS: GbpPost[] = [
     publishOn: "2026-11-09",
     type: "update",
     template: "spotlight",
-    art: "studs",
+    photos: { kind: "single", photo: "baby-earrings", inset: "pearl-stud" },
+    accent: "ear piercing",
     kicker: "Plan ahead for the holidays",
     title: "Holiday ear piercing",
     subtitle: "Book early and leave room for aftercare before the gatherings start.",
@@ -91,7 +94,8 @@ export const GBP_POSTS: GbpPost[] = [
     publishOn: "2026-11-16",
     type: "update",
     template: "spotlight",
-    art: "calendar",
+    photos: { kind: "beforeAfter" },
+    accent: "holiday photos",
     kicker: "A Botox® alternative",
     title: "Xeomin® before holiday photos",
     subtitle: "The fuller effect is commonly seen around two weeks, so plan ahead.",
@@ -112,7 +116,8 @@ export const GBP_POSTS: GbpPost[] = [
     type: "update",
     template: "holiday",
     holiday: "thanksgiving",
-    art: "pie",
+    photos: { kind: "single", photo: "jenny-portrait" },
+    accent: "Thanksgiving",
     title: "Happy Thanksgiving",
     subtitle: "Thank you for letting us be part of your year.",
     body: paragraphs(
@@ -130,6 +135,8 @@ export const GBP_POSTS: GbpPost[] = [
     publishOn: "2026-11-30",
     type: "update",
     template: "trust",
+    photos: { kind: "single", photo: "jenny-portrait" },
+    accent: "Brady",
     title: "Jenny Brady",
     subtitle: "Certified pediatric nurse practitioner with 26 years in medicine, and a certified Blomdahl provider.",
     body: paragraphs(
@@ -148,7 +155,8 @@ export const GBP_POSTS: GbpPost[] = [
     publishOn: "2026-12-07",
     type: "update",
     template: "question",
-    art: "earring-pair",
+    photos: { kind: "single", photo: "flower-stud", inset: "pearl-stud" },
+    accent: "starter earrings?",
     title: "Medical Plastic or titanium starter earrings?",
     subtitle: "How the two Blomdahl starter options compare for sensitive ears.",
     body: paragraphs(
@@ -168,7 +176,8 @@ export const GBP_POSTS: GbpPost[] = [
     publishOn: "2026-12-14",
     type: "update",
     template: "question",
-    art: "vial",
+    photos: { kind: "beforeAfter" },
+    accent: "We use Xeomin®",
     title: "Looking for Botox®? We use Xeomin®",
     subtitle: "Same treatment category as Botox®. The plan matters more than the name.",
     body: paragraphs(
@@ -188,7 +197,8 @@ export const GBP_POSTS: GbpPost[] = [
     type: "update",
     template: "holiday",
     holiday: "christmas",
-    art: "ornament",
+    photos: { kind: "single", photo: "triplets" },
+    accent: "Christmas",
     title: "Merry Christmas",
     subtitle: "Wishing you a warm and peaceful holiday season.",
     body: paragraphs(
@@ -207,7 +217,8 @@ export const GBP_POSTS: GbpPost[] = [
     type: "update",
     template: "holiday",
     holiday: "newyear",
-    art: "droplet",
+    photos: { kind: "single", photo: "room-centrifuge", inset: "plasma-tube" },
+    accent: "PRP Facial",
     kicker: "New year skin",
     title: "Start the year with a PRP Facial",
     subtitle: "A facial that uses platelet-rich plasma from your own blood.",
@@ -228,7 +239,8 @@ export const GBP_POSTS: GbpPost[] = [
     publishOn: "2027-01-04",
     type: "update",
     template: "spotlight",
-    art: "hand",
+    photos: { kind: "single", photo: "underarm-treatment", inset: "sweat-mapped" },
+    accent: "treatment",
     title: "Hyperhidrosis treatment",
     subtitle: "Localized treatment for underarms, palms, feet, and other sweat-prone areas.",
     priceLine: chip(`${hyperhidrosis.cash}+`, `${hyperhidrosis.card}+`),
@@ -248,7 +260,8 @@ export const GBP_POSTS: GbpPost[] = [
     publishOn: "2027-01-11",
     type: "update",
     template: "question",
-    art: "aftercare",
+    photos: { kind: "single", photo: "baby-earrings", inset: "pearl-stud" },
+    accent: "aftercare look like?",
     title: "What does ear piercing aftercare look like?",
     subtitle: "Keep it clean, leave the starter earrings in, and know when to call.",
     body: paragraphs(
@@ -267,6 +280,8 @@ export const GBP_POSTS: GbpPost[] = [
     publishOn: "2027-01-18",
     type: "update",
     template: "trust",
+    photos: { kind: "single", photo: "jenny-portrait" },
+    accent: "your reviews",
     kicker: "Thank you, Williamsburg",
     title: "Thank you for your reviews",
     subtitle: "Every honest review helps a neighbor decide where to book.",
@@ -285,7 +300,8 @@ export const GBP_POSTS: GbpPost[] = [
     publishOn: "2027-01-25",
     type: "update",
     template: "spotlight",
-    art: "hair",
+    photos: { kind: "single", photo: "room-window", inset: "plasma-tube" },
+    accent: "restoration",
     kicker: "Thinning hair?",
     title: "PRP hair restoration",
     subtitle: "A non-surgical, consult-led option for select men and women.",

@@ -12,7 +12,7 @@ const nextConfig = {
   htmlLimitedBots: /.*/,
   // Share images and the gift card PNG read the brand fonts and the logo from disk at request time (lib/social-fonts.ts).
   outputFileTracingIncludes: {
-    "/**": ["./src/assets/fonts/*.ttf", "./public/logo.png"],
+    "/**": ["./src/assets/fonts/*.ttf", "./src/assets/social/*.jpg", "./public/logo.png"],
   },
   async redirects() {
     return [

@@ -6,7 +6,7 @@ import test from "node:test";
 import { procedures } from "../data";
 import { publishedEarPiercingIntentPages } from "../lib/ear-piercing-intents";
 import { cardQuantityBreakLineCents, formatUsdShort } from "../lib/price";
-import { GBP_ARTS, gbpArtSvg } from "../lib/gbp-art";
+import { SOCIAL_PHOTOS, SOCIAL_PHOTO_KEYS } from "./social-photos";
 import { GOOGLE_REVIEW_URL } from "../lib/seo";
 import { COMMERCE_CATALOG } from "./commerce-catalog";
 import { GBP_HOLIDAYS, GBP_POSTS, GBP_TEMPLATES } from "./gbp-posts";
@@ -230,25 +230,25 @@ test("every card price shown is the card price of the cash price shown before it
   assert.ok(checked >= 10, `expected at least 10 card prices, found ${checked}`);
 });
 
-test("every non-trust post has a drawing, and drawings carry no words or prices", () => {
+test("every post shows real clinic photos, and the accent is the end of the title", () => {
   for (const post of GBP_POSTS) {
+    const { photos } = post;
+    if (photos.kind === "single") {
+      assert.ok(SOCIAL_PHOTO_KEYS.includes(photos.photo), `${post.slug}: unknown photo ${photos.photo}`);
+      if (photos.inset) assert.ok(SOCIAL_PHOTO_KEYS.includes(photos.inset), `${post.slug}: unknown inset ${photos.inset}`);
+      if (photos.inset) assert.notEqual(photos.inset, photos.photo, `${post.slug}: inset repeats the main photo`);
+    }
     if (post.template === "trust") {
-      assert.equal(post.art, undefined, `${post.slug}: trust posts show Jenny's photo, not a drawing`);
-    } else {
-      assert.ok(post.art && GBP_ARTS.includes(post.art), `${post.slug}: needs a drawing from lib/gbp-art`);
+      assert.ok(photos.kind === "single" && photos.photo === "jenny-portrait", `${post.slug}: trust posts show Jenny`);
     }
+    if (post.accent) assert.ok(post.title.endsWith(post.accent), `${post.slug}: accent "${post.accent}" must end the title`);
+    // The chip stays on one line in the text column beside the photos.
+    if (post.priceLine) assert.ok(post.priceLine.length <= 48, `${post.slug}: price chip "${post.priceLine}" is too long`);
   }
-  for (const art of GBP_ARTS) {
-    const svg = gbpArtSvg(art);
-    assert.match(svg, /^<svg [^>]*viewBox="0 0 440 440"/, `${art}: square 440 drawing`);
-    assert.doesNotMatch(svg, /<text|<image|\$|href=/, `${art}: shapes only (prices stay in the catalog chip; no text, images or links)`);
-  }
-  for (const post of GBP_POSTS) {
-    // The chip stays on one line next to a drawing, so it must fit the narrower text column.
-    if (post.art && post.priceLine && post.template !== "holiday") {
-      assert.ok(post.priceLine.length <= 50, `${post.slug}: price chip "${post.priceLine}" is too long to sit beside the drawing`);
-    }
+  for (const key of SOCIAL_PHOTO_KEYS) {
+    assert.ok(existsSync(join(process.cwd(), "src", "assets", "social", `${key}.jpg`)), `${key}: missing src/assets/social/${key}.jpg`);
+    assert.ok(existsSync(join(process.cwd(), "public", SOCIAL_PHOTOS[key].source)), `${key}: its released source photo is gone`);
   }
   const route = readFileSync(join(process.cwd(), "src", "app", "gbp", "[slug]", "image", "route.tsx"), "utf8");
-  assert.match(route, /art: post\.art/, "the image route passes the post's drawing");
+  assert.match(route, /photos: post\.photos/, "the image route passes the post's photos");
 });
