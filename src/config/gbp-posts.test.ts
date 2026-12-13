@@ -230,6 +230,38 @@ test("every card price shown is the card price of the cash price shown before it
   assert.ok(checked >= 10, `expected at least 10 card prices, found ${checked}`);
 });
 
+/** Width and height from a JPEG's start-of-frame marker. */
+function jpegSize(file: string): [number, number] {
+  const bytes = readFileSync(file);
+  let offset = 2;
+  while (offset < bytes.length) {
+    const marker = bytes[offset + 1];
+    const length = bytes.readUInt16BE(offset + 2);
+    if (marker >= 0xc0 && marker <= 0xc3) return [bytes.readUInt16BE(offset + 7), bytes.readUInt16BE(offset + 5)];
+    offset += 2 + length;
+  }
+  throw new Error(`${file}: no JPEG size found`);
+}
+
+test("share image text never says the at-home baby photos were taken at the clinic", () => {
+  const files = [
+    "src/app/opengraph-image.tsx",
+    "src/app/twitter-image.tsx",
+    "src/app/blog/[slug]/opengraph-image.tsx",
+    "src/app/blog/[slug]/twitter-image.tsx",
+    "src/app/procedures/[slug]/opengraph-image.tsx",
+    "src/app/procedures/[slug]/twitter-image.tsx",
+    "src/config/social-photos.ts",
+    "src/lib/social-photo-image.tsx",
+    "src/lib/createOpenGraphImage.tsx",
+    "src/lib/gbp-post-image.tsx",
+  ];
+  for (const file of files) {
+    const text = readFileSync(join(process.cwd(), file), "utf8").replace(/^\s*(\*|\/\/).*$/gm, "");
+    assert.doesNotMatch(text, /(from|at|of)( [\w,]+)* the clinic/i, `${file}: names the clinic beside photos that include the at-home baby photos`);
+  }
+});
+
 test("every post shows real clinic photos, and the accent is the end of the title", () => {
   for (const post of GBP_POSTS) {
     const { photos } = post;
@@ -248,6 +280,7 @@ test("every post shows real clinic photos, and the accent is the end of the titl
   for (const key of SOCIAL_PHOTO_KEYS) {
     assert.ok(existsSync(join(process.cwd(), "src", "assets", "social", `${key}.jpg`)), `${key}: missing src/assets/social/${key}.jpg`);
     assert.ok(existsSync(join(process.cwd(), "public", SOCIAL_PHOTOS[key].source)), `${key}: its released source photo is gone`);
+    assert.deepEqual(jpegSize(join(process.cwd(), "src", "assets", "social", `${key}.jpg`)), [...SOCIAL_PHOTOS[key].size], `${key}: size in config/social-photos.ts must match the JPEG or the crop stretches`);
   }
   const route = readFileSync(join(process.cwd(), "src", "app", "gbp", "[slug]", "image", "route.tsx"), "utf8");
   assert.match(route, /photos: post\.photos/, "the image route passes the post's photos");

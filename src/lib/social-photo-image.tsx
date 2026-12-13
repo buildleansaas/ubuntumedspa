@@ -15,23 +15,6 @@ export const MUTED = "#5b6a73";
 export const GOLD = "#c9a24e";
 export const NIGHT = "#1c262d";
 
-/** Pixel size of each JPEG in src/assets/social (made from the public WebP files, longest side 1000). */
-const ASSET_SIZE: Record<SocialPhotoKey, [number, number]> = {
-  "baby-earrings": [749, 1000],
-  "pearl-stud": [800, 800],
-  "flower-stud": [642, 1000],
-  triplets: [750, 1000],
-  "jenny-portrait": [540, 720],
-  "room-window": [750, 1000],
-  "room-centrifuge": [570, 1000],
-  "plasma-tube": [428, 1000],
-  "underarm-treatment": [750, 1000],
-  "sweat-mapped": [655, 1000],
-  "joint-injection": [698, 1000],
-  "xeomin-before": [750, 1000],
-  "xeomin-after": [750, 1000],
-};
-
 const uriCache = new Map<SocialPhotoKey, string>();
 export function socialPhotoUri(key: SocialPhotoKey) {
   let uri = uriCache.get(key);
@@ -68,7 +51,7 @@ export function Photo({
   corners?: { tl: number; tr: number; br: number; bl: number };
 }) {
   const inner = { width: box.width - frame * 2, height: box.height - frame * 2 };
-  const [iw, ih] = ASSET_SIZE[photo];
+  const [iw, ih] = SOCIAL_PHOTOS[photo].size;
   const scale = Math.max(inner.width / iw, inner.height / ih);
   const rw = Math.ceil(iw * scale);
   const rh = Math.ceil(ih * scale);

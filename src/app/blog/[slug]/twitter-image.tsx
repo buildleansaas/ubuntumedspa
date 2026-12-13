@@ -5,7 +5,7 @@ import { getPostData } from "./getPostData";
 export const alt = async ({ params }: { params: { slug: string } }) => {
   const { metadata } = await getPostData(params.slug);
   const { title } = metadata;
-  return `${title}: Williamsburg Med Spa share card with photos from the clinic`;
+  return `${title}: Williamsburg Med Spa share card with real photos`;
 };
 
 export default async function Image({ params }: { params: { slug: string } }) {
