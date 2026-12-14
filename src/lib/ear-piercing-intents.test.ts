@@ -9,6 +9,13 @@ test("infant and kids piercing intro states price, place and booking up front", 
   const children = earPiercingIntentPages.find((page) => page.slug === "children");
   assert.ok(children, "children intent page exists");
   const intro = children.audience;
+  // The original opening sentence is kept word for word; the facts are appended after it.
+  assert.ok(
+    intro.startsWith(
+      "For parents planning a baby's or child's first earrings who want a calm, private appointment with a pediatric nurse practitioner instead of a busy retail counter. ",
+    ),
+    intro,
+  );
   // Cash first, card second (medspa cash-price rule), both from the catalog.
   assert.ok(intro.includes(`One ear is ${EAR_PIERCING_PRICES.oneEarCash}`), intro);
   assert.ok(intro.includes(`both ears are ${EAR_PIERCING_PRICES.bothEarsCash} in cash`), intro);
