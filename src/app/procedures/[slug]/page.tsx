@@ -42,6 +42,7 @@ import { EAR_PIERCING_PRICES, getCatalogConfigBySlug } from "config/commerce-cat
 import { humanizeMedicalCopy } from "lib/humanize";
 import { cashCardProse, cardPriceSchemaValue } from "lib/price";
 import { EAR_PIERCING_BOOKING } from "lib/ear-piercing-booking";
+import { heroFactsLine } from "lib/hero-facts";
 import { getHubSatelliteGroup } from "lib/service-satellites";
 import { CrowsFeetResults, EarPiercingPhotos, HyperhidrosisSteps, JointPhotos, PrpTubePhoto, RunelsTraining } from "components/clinic-photos";
 import { clinicPhotoBySrc } from "config/clinic-photos";
@@ -179,6 +180,7 @@ export default async function ProcedurePage(props: { params: Promise<{ slug: str
   // The /procedures/botox page is the Botox-alternative page: it sells the Xeomin item (the clinic does not offer Botox® brand).
   const catalogItem = getCatalogConfigBySlug(("catalogSlug" in procedure && procedure.catalogSlug) || slug);
   const heroImagePath = catalogItem?.imagePath;
+  const heroFacts = heroFactsLine(catalogItem);
   const heroClinicPhoto = heroImagePath ? clinicPhotoBySrc(heroImagePath) : undefined;
   const publishedAilments = await getPublishedAilmentsForProcedure(procedure.slug);
   const articles = (await getPublishedBlogPosts())
@@ -246,6 +248,11 @@ export default async function ProcedurePage(props: { params: Promise<{ slug: str
             <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-base-content/70 md:text-lg">
               {humanizeMedicalCopy(procedure.subline)}
             </p>
+            {heroFacts && (
+              <p className="mt-3 max-w-[62ch] text-sm leading-relaxed text-base-content/80" data-hero-facts>
+                {heroFacts}
+              </p>
+            )}
             {(procedure.slug === "botox" || procedure.slug === "xeomin") && (
               <p className="mt-3 max-w-[62ch] text-sm leading-relaxed text-base-content/80" data-off-label-note>
                 {XEOMIN_OFF_LABEL_NOTE}
