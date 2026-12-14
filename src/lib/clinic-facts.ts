@@ -1,5 +1,6 @@
 import { getCatalogConfigBySlug } from "config/commerce-catalog";
 import { procedures } from "data";
+import { CLINIC_PROVIDER, CLINIC_STREET } from "lib/hero-facts";
 import { BOOKING_PHONE_DISPLAY } from "lib/text-to-book";
 
 /**
@@ -8,8 +9,8 @@ import { BOOKING_PHONE_DISPLAY } from "lib/text-to-book";
  */
 export const CLINIC = {
   name: "Williamsburg Med Spa",
-  provider: "Jenny Brady, MSN, RN, CPNP, PMHS",
-  street: "3900 Powhatan Parkway",
+  provider: CLINIC_PROVIDER,
+  street: CLINIC_STREET,
   cityLine: "Williamsburg, VA 23188",
   phone: BOOKING_PHONE_DISPLAY,
   hours: [
@@ -24,6 +25,14 @@ export const CLINIC = {
 export const TRAVEL_ANSWER =
   "Yes. Mobile Med Spa availability extends beyond these listed locations and can be arranged across Virginia. For parties, private events, and select special opportunities, destination travel may also be available worldwide by request.";
 
+// Same wording as each page's own pricing copy (and lib/hero-facts): hyperhidrosis is a starting price, and a Xeomin
+// total depends on the areas treated.
+function priceLabel(slug: string, displayPrice: string): string {
+  if (slug === "hyperhidrosis-treatment") return `From ${displayPrice}`;
+  if (slug === "xeomin") return `${displayPrice} (your total depends on the areas treated and your dosing plan)`;
+  return displayPrice;
+}
+
 export type PricedService = { name: string; href: string; price: string };
 
 /** Every published procedure with its catalog price, once each (the Botox-alternative page shares Xeomin's item). */
@@ -34,12 +43,13 @@ export function pricedServices(): PricedService[] {
     if ("published" in procedure && procedure.published === false) continue;
     const item = getCatalogConfigBySlug(procedure.catalogSlug || procedure.slug);
     if (!item) {
-      out.push({ name: procedure.name, href: `/procedures/${procedure.slug}`, price: "Price set at your consultation" });
+      // No published price yet (asked of Jenny on #204): say how to get it, assert nothing.
+      out.push({ name: procedure.name, href: `/procedures/${procedure.slug}`, price: `Text or call ${BOOKING_PHONE_DISPLAY} for the price` });
       continue;
     }
     if (seen.has(item.slug)) continue;
     seen.add(item.slug);
-    out.push({ name: item.name, href: `/procedures/${item.slug}`, price: item.displayPrice });
+    out.push({ name: item.name, href: `/procedures/${item.slug}`, price: priceLabel(item.slug, item.displayPrice) });
   }
   return out;
 }

@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import { getCatalogConfigBySlug } from "config/commerce-catalog";
+import { procedures } from "data";
 import { listingProfiles, officialProfiles } from "data/official-profiles";
 import { CLINIC, TRAVEL_ANSWER, pricedServices } from "lib/clinic-facts";
 import { sitemapPagePaths } from "lib/sitemap-pages";
@@ -36,8 +37,12 @@ test("services list every published priced procedure once, with the catalog's ca
   assert.equal(new Set(names).size, names.length, "no duplicates (Botox-alternative page shares Xeomin's item)");
   assert.ok(!names.some((n) => /botox/i.test(n)), names.join(", "));
   const xeomin = services.find((s) => s.name === "Xeomin");
-  assert.equal(xeomin?.price, getCatalogConfigBySlug("xeomin")?.displayPrice);
-  assert.equal(services.find((s) => s.name === "Microneedling with PRP")?.price, "Price set at your consultation");
+  assert.ok(xeomin?.price.startsWith(getCatalogConfigBySlug("xeomin")!.displayPrice));
+  assert.equal(services.find((s) => s.name === "Microneedling with PRP")?.price, "Text or call (804) 738-9483 for the price");
+  assert.match(services.find((s) => s.name === "Hyperhidrosis Treatment")!.price, /^From \$1,000 cash/);
+  assert.match(xeomin!.price, /your total depends on the areas treated/);
+  const published = (procedures as any[]).filter((p) => !("published" in p) || p.published !== false);
+  assert.equal(services.length, new Set(published.map((p) => getCatalogConfigBySlug(p.catalogSlug || p.slug)?.slug ?? p.slug)).size, "every published procedure is listed once");
   for (const s of services) assert.ok(!/fee|surcharge/i.test(s.price), s.price);
 });
 
@@ -46,6 +51,9 @@ test("the provider, address and phone match the sitewide business facts", () => 
   assert.ok(schema.includes(`streetAddress: "${CLINIC.street}"`));
   assert.equal(CLINIC.provider, "Jenny Brady, MSN, RN, CPNP, PMHS");
   assert.equal(CLINIC.phone, "(804) 738-9483");
+  // Hours on /about say the same as the schema's openingHours.
+  assert.ok(schema.includes('"Mo-Fr 18:00-20:00"') && schema.includes('"Sa-Su 10:00-18:00"'));
+  assert.deepEqual(CLINIC.hours.map((h) => h.time), ["6:00 to 8:00 p.m.", "10:00 a.m. to 6:00 p.m."]);
 });
 
 test("sameAs carries Facebook plus the Google, Apple and Yelp listings; the footer social links stay Facebook-only", () => {

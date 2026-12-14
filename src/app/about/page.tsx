@@ -7,6 +7,8 @@ import { AFTER_HEADER, BUTTON_ROW, H1, INTRO, ROW, ROWS, Section, SectionHeader 
 import { listingProfiles, officialProfiles } from "data/official-profiles";
 import { CLINIC, TRAVEL_ANSWER, pricedServices } from "lib/clinic-facts";
 import { buildPageMetadata } from "lib/metadata";
+import { CARD_PRICE_SENTENCE } from "lib/price";
+import { bookingTelHref } from "lib/text-to-book";
 
 // The clinic's facts on one page (ubuntumedspa#204; Austin, 2026-12-14): who provides treatments, where, what is
 // offered at what price, what is not offered, whether we travel, and how to book. Every line repeats a fact the site
@@ -14,7 +16,7 @@ import { buildPageMetadata } from "lib/metadata";
 export const metadata: Metadata = buildPageMetadata({
   title: "About Williamsburg Med Spa | Jenny Brady, NP, Williamsburg VA",
   description:
-    "Williamsburg Med Spa facts: nurse practitioner Jenny Brady, 3900 Powhatan Parkway, hours, every service with its cash price, and how to book by text or call.",
+    "Williamsburg Med Spa facts: nurse practitioner Jenny Brady, 3900 Powhatan Parkway, hours, each service and its price, and how to book by text or call.",
   canonical: "/about",
 });
 
@@ -81,7 +83,7 @@ export default function AboutPage() {
         <SectionHeader
           id="services"
           title="What does Williamsburg Med Spa offer, and what does it cost?"
-          intro="Cash price first; the card price applies online and to card payments in the office."
+          intro={`Cash price first. ${CARD_PRICE_SENTENCE}`}
         />
         <div className={`${AFTER_HEADER} max-w-4xl ${ROWS}`}>
           {services.map((service) => (
@@ -115,7 +117,7 @@ export default function AboutPage() {
         </div>
         <div className={`${AFTER_HEADER} ${BUTTON_ROW}`}>
           <Button asChild size="lg">
-            <a href="tel:+18047389483">Call {CLINIC.phone}</a>
+            <a href={bookingTelHref}>Call {CLINIC.phone}</a>
           </Button>
           <Button asChild size="lg" variant="outline">
             <Link href="/consult">Send the consultation form</Link>
