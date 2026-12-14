@@ -54,7 +54,7 @@ test("the two Copilot-cited piercing posts state catalog prices, visit length, a
 test("price wording matches each page's own pricing copy: fixed prices from the catalog, 'starts at' for hyperhidrosis, per-block for Xeomin", () => {
   assert.match(lineFor("hyperhidrosis-treatment")!, /Hyperhidrosis Treatment at Williamsburg Med Spa starts at \$1,000 in cash or \$1,030\.18 online by card for one treatment visit\./);
   const xeomin = lineFor("xeomin")!;
-  assert.match(xeomin, /priced in \$250 credit blocks in cash or \$257\.78 online by card; your total depends on the areas treated and your dosing plan\./);
+  assert.match(xeomin, /priced in \$250 credit blocks: \$250 per block in cash or \$257\.78 online by card; your total depends on the areas treated and your dosing plan\./);
   assert.ok(xeomin.includes("typically takes about 10 to 20 minutes"), xeomin);
   for (const slug of ["prp-facial", "b12-injections", "oh-shot", "prp-hair-restoration"]) {
     const item = getCatalogConfigBySlug(slug)!;
