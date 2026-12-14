@@ -1,5 +1,6 @@
 import { CONSULT_CONCERN_LABELS } from "./lib/consult-concerns";
 import { CONSULT_INTEREST_OPTIONS } from "./lib/consult-procedure-interests";
+import { EAR_PIERCING_VISIT_LENGTH } from "./lib/ear-piercing-booking";
 import { cashCardLabel, cashCardProse, cardPriceLabel, cardQuantityBreakLineCents, formatUsdShort } from "./lib/price";
 
 // Prices: the cash amount is the source; card / online amounts are derived (see lib/price).
@@ -2262,6 +2263,10 @@ export const procedures = [
         question: "How much does Blomdahl ear piercing cost?",
         answer:
           `Williamsburg Med Spa lists Blomdahl ear piercing at ${cashCardProse(4500, "per ear")}, with both ears discounted to ${earBothCash} in cash or ${earBothCard} online by card. Final visit details and current Blomdahl starter jewelry options are confirmed when scheduling.`,
+      },
+      {
+        question: "How long does an ear piercing visit take?",
+        answer: `An ear piercing visit takes ${EAR_PIERCING_VISIT_LENGTH}.`,
       },
       {
         question: "Are starter earrings included in the appointment?",

@@ -5,3 +5,6 @@ export const EAR_PIERCING_BOOKING = {
   homepageCallout:
     "/consult?procedure=blomdahl-ear-piercing&utm_source=website&utm_medium=homepage_callout&utm_campaign=ear_piercing_homepage",
 } as const;
+
+/** How long an ear piercing visit takes (Austin in chat, 2026-12-14, recorded on ubuntumedspa#204). */
+export const EAR_PIERCING_VISIT_LENGTH = "about 5 to 10 minutes";
