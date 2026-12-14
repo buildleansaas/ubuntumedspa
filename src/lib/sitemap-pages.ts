@@ -21,6 +21,7 @@ export function sitemapPagePaths({ includeOffers = getActiveOffers().length > 0 
     "/prices",
     "/gift-cards",
     ...(includeOffers ? ["/offers"] : []),
+    "/about",
     "/staff/jenny-brady",
     "/locations",
     "/locations/williamsburg-va",

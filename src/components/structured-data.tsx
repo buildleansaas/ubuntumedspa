@@ -1,4 +1,4 @@
-import { officialProfiles } from "data/official-profiles";
+import { listingProfiles, officialProfiles } from "data/official-profiles";
 import { jennyCredentialNames, jennyKnowsAbout } from "lib/jenny-profile";
 
 import type { JSX } from "react";
@@ -123,7 +123,7 @@ const DEFAULT_BUSINESS: Required<LocalBusinessProps> = {
     "Mo-Fr 18:00-20:00",
     "Sa-Su 10:00-18:00",
   ],
-  sameAs: officialProfiles.map((profile) => profile.href),
+  sameAs: [...officialProfiles, ...listingProfiles].map((profile) => profile.href),
   url: ORIGIN,
   image: `${ORIGIN}/logo.png`,
   founderName: "Jenny Brady",
@@ -156,7 +156,7 @@ export const getMarkup = ({
         url: ORIGIN,
         logo: `${ORIGIN}/logo.png`,
         name: SITE_NAME,
-        ...(officialProfiles.length ? { sameAs: officialProfiles.map((profile) => profile.href) } : {}),
+        sameAs: [...officialProfiles, ...listingProfiles].map((profile) => profile.href),
       };
     }
     case "WebPage": {

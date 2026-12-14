@@ -18,6 +18,7 @@ const primaryLinks = [
   { href: "/locations", label: "Locations" },
   { href: "/events", label: "Events" },
   { href: "/blog", label: "Blog" },
+  { href: "/about", label: "About" },
 ] as const;
 
 // The treatment pages, so the footer links the service list (Austin 2026-11-13: the footer looked thin).
