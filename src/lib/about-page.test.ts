@@ -17,12 +17,12 @@ test("/about is in the sitemap and linked from the footer", () => {
 
 test("/about answers who, where, travel, services and booking, each as its own heading", () => {
   for (const heading of [
-    "Who provides treatments at Williamsburg Med Spa?",
-    "Where is Williamsburg Med Spa, and when is it open?",
-    "Does Williamsburg Med Spa travel to patients?",
-    "What does Williamsburg Med Spa offer, and what does it cost?",
-    "What Williamsburg Med Spa does not offer",
-    "How do I book at Williamsburg Med Spa?",
+    "Who provides treatments?",
+    "Where is the clinic, and when is it open?",
+    "Does the clinic travel to patients?",
+    "What is offered, and what does it cost?",
+    "What is not offered",
+    "How do I book?",
   ]) assert.ok(page.includes(`title="${heading}"`), heading);
 });
 
@@ -64,4 +64,23 @@ test("sameAs carries Facebook plus the Google, Apple and Yelp listings; the foot
   assert.deepEqual(officialProfiles.map((p) => p.name), ["Facebook"]);
   const schema = readFileSync(new URL("../components/structured-data.tsx", import.meta.url), "utf8");
   assert.equal(schema.split("sameAs: [...officialProfiles, ...listingProfiles].map((profile) => profile.href)").length - 1, 2);
+});
+
+test("/about is linked from the body of the homepage, the staff page and /locations, and cites the license record", () => {
+  for (const file of ["../app/page.tsx", "../app/staff/jenny-brady/page.tsx", "../app/locations/page.tsx"]) {
+    assert.match(readFileSync(new URL(file, import.meta.url), "utf8"), /<Link href="\/about" className="link link-primary">/, file);
+  }
+  assert.ok(page.includes("https://dhp.virginiainteractive.org/Lookup/Detail/0024166070"));
+  assert.match(page, /Updated \{updated\}/);
+});
+
+test("the brand name is not repeated in the question headings (keyword density)", () => {
+  const headings = [...page.matchAll(/title="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(headings.length >= 7);
+  for (const heading of headings) assert.ok(!heading.includes("Williamsburg Med Spa"), heading);
+});
+
+test("/about has a real content date, so 'Updated …' never renders Invalid Date", async () => {
+  const dates = (await import("config/content-dates.json")).default as Record<string, string>;
+  assert.match(dates["/about"] ?? "", /^\d{4}-\d{2}-\d{2}$/);
 });

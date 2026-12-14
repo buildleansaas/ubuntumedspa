@@ -6,6 +6,7 @@ import { Button } from "components/ui/button";
 import { AFTER_HEADER, BUTTON_ROW, H1, INTRO, ROW, ROWS, Section, SectionHeader } from "components/layout";
 import { listingProfiles, officialProfiles } from "data/official-profiles";
 import { CLINIC, TRAVEL_ANSWER, pricedServices } from "lib/clinic-facts";
+import contentDates from "config/content-dates.json";
 import { buildPageMetadata } from "lib/metadata";
 import { CARD_PRICE_SENTENCE } from "lib/price";
 import { bookingTelHref } from "lib/text-to-book";
@@ -22,6 +23,17 @@ export const metadata: Metadata = buildPageMetadata({
 
 const listings = [...officialProfiles, ...listingProfiles];
 
+// The date this page's facts last changed (git history, via pnpm content-dates).
+const updated = new Date(`${(contentDates as Record<string, string>)["/about"]}T12:00:00Z`).toLocaleDateString("en-US", {
+  month: "long",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+// Jenny's Virginia nurse practitioner license record (APRN 0024166070), the primary source for her credentials.
+const LICENSE_URL = "https://dhp.virginiainteractive.org/Lookup/Detail/0024166070";
+
 export default function AboutPage() {
   const services = pricedServices();
   return (
@@ -37,14 +49,15 @@ export default function AboutPage() {
             {CLINIC.name} is a nurse practitioner-led medical spa at {CLINIC.street} in {CLINIC.cityLine}. Every treatment
             is provided by {CLINIC.provider}. Visits are by appointment: text or call {CLINIC.phone} to book.
           </p>
+          <p className="mt-4 text-sm text-base-content/70">Updated {updated}</p>
         </div>
       </Section>
 
       <Section labelledBy="who">
-        <SectionHeader id="who" title="Who provides treatments at Williamsburg Med Spa?" />
+        <SectionHeader id="who" title="Who provides treatments?" />
         <div className="mt-6 max-w-[62ch] space-y-4 text-lg leading-relaxed text-base-content/80">
           <p>
-            Treatments at {CLINIC.name} are provided by {CLINIC.provider}, a certified pediatric nurse practitioner with 26
+            Treatments are provided by {CLINIC.provider}, a certified pediatric nurse practitioner with 26
             years in medicine and six years dedicated to aesthetics. She is a Cellular Medicine Association-certified
             Feminine Intimacy Protocol provider and a certified Blomdahl medical ear piercing provider.
           </p>
@@ -53,14 +66,21 @@ export default function AboutPage() {
               Read more about Jenny Brady
             </Link>
           </p>
+          <p>
+            Her Virginia nurse practitioner license (APRN 0024166070) is listed on the{" "}
+            <a className="underline underline-offset-4" href={LICENSE_URL} rel="noopener" target="_blank">
+              Virginia Department of Health Professions license lookup
+            </a>
+            .
+          </p>
         </div>
       </Section>
 
       <Section labelledBy="where">
-        <SectionHeader id="where" title="Where is Williamsburg Med Spa, and when is it open?" />
+        <SectionHeader id="where" title="Where is the clinic, and when is it open?" />
         <div className="mt-6 max-w-[62ch] space-y-4 text-lg leading-relaxed text-base-content/80">
           <p>
-            {CLINIC.name} is at {CLINIC.street}, {CLINIC.cityLine}. Patients visit from {CLINIC.areas.slice(0, -1).join(", ")}, and{" "}
+            The clinic is at {CLINIC.street}, {CLINIC.cityLine}. Patients visit from {CLINIC.areas.slice(0, -1).join(", ")}, and{" "}
             {CLINIC.areas[CLINIC.areas.length - 1]}.
           </p>
         </div>
@@ -75,14 +95,14 @@ export default function AboutPage() {
       </Section>
 
       <Section labelledBy="travel">
-        <SectionHeader id="travel" title="Does Williamsburg Med Spa travel to patients?" />
+        <SectionHeader id="travel" title="Does the clinic travel to patients?" />
         <p className="mt-6 max-w-[62ch] text-lg leading-relaxed text-base-content/80">{TRAVEL_ANSWER}</p>
       </Section>
 
       <Section labelledBy="services">
         <SectionHeader
           id="services"
-          title="What does Williamsburg Med Spa offer, and what does it cost?"
+          title="What is offered, and what does it cost?"
           intro={`Cash price first. ${CARD_PRICE_SENTENCE}`}
         />
         <div className={`${AFTER_HEADER} max-w-4xl ${ROWS}`}>
@@ -98,7 +118,7 @@ export default function AboutPage() {
       </Section>
 
       <Section labelledBy="not-offered">
-        <SectionHeader id="not-offered" title="What Williamsburg Med Spa does not offer" />
+        <SectionHeader id="not-offered" title="What is not offered" />
         <ul className="mt-6 max-w-[62ch] list-disc space-y-3 pl-6 text-lg leading-relaxed text-base-content/80">
           <li>We do not offer Botox® brand. The wrinkle relaxer we use is Xeomin®, a Botox® alternative.</li>
           <li>We do not offer dermal or lip fillers.</li>
@@ -107,7 +127,7 @@ export default function AboutPage() {
       </Section>
 
       <Section labelledBy="book">
-        <SectionHeader id="book" title="How do I book at Williamsburg Med Spa?" />
+        <SectionHeader id="book" title="How do I book?" />
         <div className="mt-6 max-w-[62ch] space-y-4 text-lg leading-relaxed text-base-content/80">
           <p>
             Text or call Jenny at {CLINIC.phone} to pick a time. Some treatments can be paid online first; then text or call
@@ -129,7 +149,7 @@ export default function AboutPage() {
       </Section>
 
       <Section labelledBy="listings">
-        <SectionHeader id="listings" title="Find Williamsburg Med Spa elsewhere" />
+        <SectionHeader id="listings" title="Find the clinic elsewhere" />
         <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-lg">
           {listings.map((profile) => (
             <li key={profile.href}>

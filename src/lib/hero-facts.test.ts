@@ -62,14 +62,14 @@ test("price wording matches each page's own pricing copy: fixed prices from the 
   }
 });
 
-test("no visit length is invented: only piercing and Xeomin state one", () => {
+test("every priced procedure states an approximate visit length; the sourced ones keep their site wording", () => {
   for (const procedure of procedures as any[]) {
     const line = lineFor(procedure.slug);
     if (!line) continue;
-    const hasLength = /minutes/.test(line);
-    const expected = ["blomdahl-ear-piercing", "xeomin", "botox"].includes(procedure.slug);
-    assert.equal(hasLength, expected, procedure.slug);
+    assert.match(line, /takes (?:about|typically|usually)[^.]*(?:minutes|an hour)/, procedure.slug);
   }
+  assert.ok(lineFor("prp-face-lift")!.includes("about an hour, including preparation and the treatment itself"));
+  assert.ok(lineFor("xeomin")!.includes("about 10 to 20 minutes"));
 });
 
 test("the procedure page renders the facts line under the hero subline", () => {
