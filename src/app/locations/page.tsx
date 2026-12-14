@@ -104,7 +104,11 @@ export default function LocationsIndexPage() {
         <div className="max-w-3xl">
           <h1 id="locations-heading" className={H1}>Areas We Serve</h1>
           <p className={`mt-6 ${INTRO}`}>
-            Our primary clinic is in Williamsburg, VA. Many patients visit us from nearby communities across James City
+            Our{" "}
+            <Link href="/about" className="link link-primary">
+              primary clinic
+            </Link>{" "}
+            is in Williamsburg, VA. Many patients visit us from nearby communities across James City
             County, the Peninsula, and surrounding neighborhoods because the trip feels worth it for thoughtful care,
             natural-looking results, and a visit planned around them.
           </p>

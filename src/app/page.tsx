@@ -77,7 +77,10 @@ export default async function Page() {
                 title="Local care with Jenny Brady, MSN, RN, CPNP, PMHS for Xeomin wrinkle relaxer, PRP, sweating treatment, and medical ear piercing."
                 intro={
                   <>
-                    Williamsburg Med Spa is a Nurse Practitioner led medical spa in Williamsburg, VA. Jenny Brady brings
+                    <Link href="/about" className="link link-primary">
+                      Williamsburg Med Spa
+                    </Link>{" "}
+                    is a Nurse Practitioner led medical spa in Williamsburg, VA. Jenny Brady brings
                     MSN, RN, CPNP, PMHS, Cellular Medicine Association-certified Feminine Intimacy Protocol provider training, and
                     certified Blomdahl provider training for medical ear piercing, so care starts with medical screening,
                     calm education, and treatment planning shaped around realistic goals.

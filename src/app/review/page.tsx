@@ -18,7 +18,7 @@ export const metadata: Metadata = buildPageMetadata({
 const STEPS = [
   "Tap the button above. Google opens our review page.",
   "Pick your stars.",
-  "Write a sentence or two about your visit, like what you came in for and how it went.",
+  "Write a sentence or two about how your visit went.",
 ] as const;
 
 export default function ReviewPage() {

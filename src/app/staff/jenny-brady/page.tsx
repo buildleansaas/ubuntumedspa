@@ -52,7 +52,11 @@ export default function JennyBradyPage() {
           <TrainedBy />
           <div className="mt-6 max-w-[65ch] space-y-4 text-base leading-relaxed text-base-content/85 md:text-lg">
             <p>
-              Jenny Brady, MSN, RN, CPNP, PMHS, is the nurse practitioner at Williamsburg Med Spa, 3900 Powhatan
+              Jenny Brady, MSN, RN, CPNP, PMHS, is the nurse practitioner at{" "}
+              <Link href="/about" className="link link-primary">
+                Williamsburg Med Spa
+              </Link>
+              , 3900 Powhatan
               Parkway, Williamsburg, VA 23188. She has 26 years in medicine and six years dedicated to aesthetics. That
               background includes a Master of Science in Nursing, registered nursing, certified pediatric nurse
               practitioner practice, and pediatric mental health.

@@ -17,11 +17,21 @@ export const CLINIC_STREET = "3900 Powhatan Parkway";
 
 type HeroCatalogItem = Pick<CatalogItemConfig, "name" | "slug" | "displayPrice" | "cashAmountCents">;
 
-// Visit lengths the site already states: piercing (Austin, 2026-12-14, #204) and Xeomin (the Xeomin FAQ,
-// "typically taking about 10-20 minutes"). Every other service has no stated length, so none is added.
+// Visit lengths. Sourced: piercing (Austin, 2026-12-14, #204), Xeomin (its FAQ, "typically taking about 10-20
+// minutes") and the PRP Face Lift (its FAQ, "usually takes about an hour"). The rest are approximations Austin asked
+// for on 2026-12-14 (#204), written as "about" and waiting on Jenny's confirmation; change them when she answers.
 const VISIT_LENGTH: Record<string, string> = {
   "blomdahl-ear-piercing": `An ear piercing visit takes ${EAR_PIERCING_VISIT_LENGTH}.`,
   xeomin: "A Xeomin treatment typically takes about 10 to 20 minutes.",
+  "prp-face-lift": "A visit usually takes about an hour, including preparation and the treatment itself.",
+  "hyperhidrosis-treatment": "A visit usually takes about 30 to 45 minutes.",
+  "b12-injections": "A visit usually takes about 5 to 10 minutes.",
+  "prp-facial": "A visit usually takes about an hour.",
+  "prp-hair-restoration": "A visit usually takes about an hour.",
+  "prp-breast-lift": "A visit usually takes about an hour.",
+  "joint-restoration": "A visit usually takes about 30 to 60 minutes.",
+  "oh-shot": "A visit usually takes about an hour.",
+  "pe-shot": "A visit usually takes about an hour.",
 };
 
 function priceSentence(item: HeroCatalogItem): string {
