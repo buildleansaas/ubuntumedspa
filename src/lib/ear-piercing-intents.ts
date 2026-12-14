@@ -1,5 +1,6 @@
 import { EAR_PIERCING_PRICES } from "config/commerce-catalog";
 import { localServiceAreas } from "lib/local-service-areas";
+import { BOOKING_PHONE_DISPLAY } from "lib/text-to-book";
 
 export type EarPiercingIntentStatus = "published" | "draft";
 
@@ -37,7 +38,7 @@ export const earPiercingIntentPages: EarPiercingIntentPage[] = [
       `Blomdahl ear piercing for infants, babies, and kids in Williamsburg, VA with pediatric NP Jenny Brady. Sterile, hypoallergenic, ${EAR_PIERCING_PRICES.oneEarCash}/ear cash, ${EAR_PIERCING_PRICES.oneEarCard} by card.`,
     h1: "Infant, Baby & Kids Ear Piercing in Williamsburg, VA",
     audience:
-      "For parents planning a baby's or child's first earrings who want a calm, private appointment with a pediatric nurse practitioner instead of a busy retail counter.",
+      `For parents planning a baby's or child's first earrings who want a calm, private appointment with a pediatric nurse practitioner instead of a busy retail counter. One ear is ${EAR_PIERCING_PRICES.oneEarCash} and both ears are ${EAR_PIERCING_PRICES.bothEarsCash} in cash (${EAR_PIERCING_PRICES.oneEarCard} or ${EAR_PIERCING_PRICES.bothEarsCard} by card), at Jenny's Williamsburg clinic at 3900 Powhatan Parkway. Text or call ${BOOKING_PHONE_DISPLAY} to book.`,
     whyJenny:
       "Jenny Brady, MSN, RN, CPNP, PMHS is a pediatric nurse practitioner. She is used to working with infants, young children, and nervous parents, explains each step in simple language, and makes sure aftercare is clear before your family leaves.",
     whyBlomdahl:
