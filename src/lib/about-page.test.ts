@@ -79,3 +79,8 @@ test("the brand name is not repeated in the question headings (keyword density)"
   assert.ok(headings.length >= 7);
   for (const heading of headings) assert.ok(!heading.includes("Williamsburg Med Spa"), heading);
 });
+
+test("/about has a real content date, so 'Updated …' never renders Invalid Date", async () => {
+  const dates = (await import("config/content-dates.json")).default as Record<string, string>;
+  assert.match(dates["/about"] ?? "", /^\d{4}-\d{2}-\d{2}$/);
+});

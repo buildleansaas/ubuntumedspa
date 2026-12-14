@@ -76,7 +76,8 @@ const rules: [RegExp, (match: RegExpMatchArray) => Source[]][] = [
   [/^\/procedures\/hyperhidrosis-treatment\/for\/[a-z-]+$/, () => satellite("src/app/procedures/hyperhidrosis-treatment/for/[concernSlug]/page.tsx")],
   [/^\/procedures\/xeomin\/for\/[a-z-]+$/, () => xeominCluster("src/app/procedures/xeomin/for/[concernSlug]/page.tsx")],
   [/^\/procedures\/xeomin\/cost$/, () => xeominCluster("src/app/procedures/xeomin/cost/page.tsx")],
-  [/^\/procedures\/([a-z0-9-]+)$/, (m) => ["src/app/procedures/[slug]/page.tsx", { dataEntry: "procedures", slug: m[1] }]],
+  // hero-facts.ts writes the facts line at the top of every priced procedure page, so its edits move lastmod too.
+  [/^\/procedures\/([a-z0-9-]+)$/, (m) => ["src/app/procedures/[slug]/page.tsx", "src/lib/hero-facts.ts", { dataEntry: "procedures", slug: m[1] }]],
   [/^\/products\/([a-z0-9-]+)$/, (m) => ["src/app/products/[slug]/page.tsx", { dataEntry: "products", slug: m[1] }]],
   [/^\/(privacy|terms|cookies|html-sitemap)$/, (m) => [`src/app/${m[1]}/page.tsx`]],
   [/^\/events$/, () => ["src/app/events/page.tsx", "src/lib/events.ts"]],
