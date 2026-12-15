@@ -6,9 +6,8 @@ import { formatUsdShort } from "./price";
  * other clinics, so this says plainly when one of them is the better pick.
  *
  * Rival facts are only what each rival's own website said on the date below; update or remove them when they change:
- * - colonialaesthetic.com/aesthetics/neuromodulators/: Colonial Aesthetics & Wellness lists Botox, Dysport and Letybo
- *   ("Neuromodulators" page), "Starting at $13 / unit".
- * - ivyaestheticswellness.com (site menu): Ivy Aesthetics and Wellness Center lists BOTOX® Cosmetic and Dysport®.
+ * - colonialaesthetic.com/aesthetics/neuromodulators/: the three brands named in the answer, "Starting at $13 / unit".
+ * - ivyaestheticswellness.com (site menu, "Neuromodulators"): the two brands named in the answer.
  * No clinical comparison of the products here: that would be medical copy (T2).
  */
 export const RIVAL_FACTS_READ_ON = "December 14, 2026";

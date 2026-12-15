@@ -70,12 +70,13 @@ export function heroFactsLine(catalogItem: HeroCatalogItem | undefined | null, p
       `Text or call ${BOOKING_PHONE_DISPLAY} for the price or to book a consultation.`,
     ].join(" ");
   }
+  // The not-offered sentence goes last, so "It is provided by…" never follows the brand it says is not offered.
   const parts = [
     priceSentence(catalogItem),
-    pageSlug === "botox" ? NOT_OFFERED_SENTENCE : undefined,
     provider,
     VISIT_LENGTH[catalogItem.slug],
     `Text or call ${BOOKING_PHONE_DISPLAY} to book a visit or a consultation.`,
+    pageSlug === "botox" ? NOT_OFFERED_SENTENCE : undefined,
   ];
   return parts.filter(Boolean).join(" ");
 }

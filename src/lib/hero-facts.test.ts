@@ -33,7 +33,8 @@ test("every priced procedure page opens with one facts sentence: name, catalog p
 test("the Botox-alternative page's facts line names Xeomin and says it does not offer Botox brand or fillers", () => {
   const line = lineFor("botox")!;
   assert.ok(line.startsWith("Xeomin at Williamsburg Med Spa"), line);
-  assert.ok(line.includes(NOT_OFFERED_SENTENCE), line);
+  // Last, so "It is provided by…" can never be read as following "Botox® brand".
+  assert.ok(line.endsWith(` ${NOT_OFFERED_SENTENCE}`), line);
   // Botox is named only in that negation, never as something offered.
   assert.ok(!/botox/i.test(line.replace(NOT_OFFERED_SENTENCE, "")), line);
   assert.ok(!lineFor("xeomin")!.includes(NOT_OFFERED_SENTENCE), "the Xeomin page keeps its line as it was");
@@ -99,7 +100,11 @@ test("the Botox-alternative page's 'pick them if / pick us if' FAQ: dated rival 
   assert.ok(!JSON.stringify(xeomin.faqs).includes("Colonial Aesthetics"));
   // The clinic's side repeats facts the site already states: Xeomin only, the catalog block price, the hours.
   assert.ok(BOTOX_BRAND_CHOICE_ANSWER.includes(`${getCatalogConfigBySlug("xeomin")!.displayPrice.split(" ")[0]} per credit block`), BOTOX_BRAND_CHOICE_ANSWER);
-  assert.equal(CLINIC.hours[0].time, "6:00 to 8:00 p.m.");
+  assert.deepEqual(
+    CLINIC.hours.map((h: { days: string; time: string }) => `${h.days}: ${h.time}`),
+    ["Monday to Friday: 6:00 to 8:00 p.m.", "Saturday and Sunday: 10:00 a.m. to 6:00 p.m."],
+    "the FAQ says weekday evenings 6 to 8 p.m. and weekends; update it if the hours change",
+  );
   assert.ok(BOTOX_BRAND_CHOICE_ANSWER.includes("weekday evening (6 to 8 p.m.) or a weekend"));
   assert.ok(!/we offer botox|offers botox/i.test(BOTOX_BRAND_CHOICE_ANSWER));
 });
