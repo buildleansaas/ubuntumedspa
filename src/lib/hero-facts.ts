@@ -45,11 +45,35 @@ function priceSentence(item: HeroCatalogItem): string {
   }
 }
 
-export function heroFactsLine(catalogItem: HeroCatalogItem | undefined | null): string | null {
-  if (!catalogItem) return null;
+// Services with no published price (asked of Jenny on #204). Their facts line says how to get the price and asserts
+// nothing else: the same wording as /about ("Text or call ... for the price") and the page's "consultation-based" copy.
+const CONSULTATION_PRICED: Record<string, string> = {
+  "microneedling-with-prp": "Microneedling with PRP",
+};
+
+// AI answers (ubuntumedspa#204 run r1, 2026-12-14) listed a toxin brand the clinic doesn't carry, and fillers, among
+// its services. The Botox-alternative page's facts line says plainly what it does not offer, in /about's words.
+export const NOT_OFFERED_SENTENCE = "Williamsburg Med Spa does not offer Botox® brand or dermal fillers.";
+
+/**
+ * pageSlug is the procedure page's own slug: it differs from the catalog slug on /procedures/botox (which sells the
+ * Xeomin item), and it names consultation-priced pages that have no catalog item.
+ */
+export function heroFactsLine(catalogItem: HeroCatalogItem | undefined | null, pageSlug?: string): string | null {
+  const provider = `It is provided by ${CLINIC_PROVIDER}, at ${CLINIC_STREET} in Williamsburg, VA.`;
+  if (!catalogItem) {
+    const name = pageSlug ? CONSULTATION_PRICED[pageSlug] : undefined;
+    if (!name) return null;
+    return [
+      `${name} at Williamsburg Med Spa is a consultation-based service.`,
+      provider,
+      `Text or call ${BOOKING_PHONE_DISPLAY} for the price or to book a consultation.`,
+    ].join(" ");
+  }
   const parts = [
     priceSentence(catalogItem),
-    `It is provided by ${CLINIC_PROVIDER}, at ${CLINIC_STREET} in Williamsburg, VA.`,
+    pageSlug === "botox" ? NOT_OFFERED_SENTENCE : undefined,
+    provider,
     VISIT_LENGTH[catalogItem.slug],
     `Text or call ${BOOKING_PHONE_DISPLAY} to book a visit or a consultation.`,
   ];

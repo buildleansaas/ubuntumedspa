@@ -1,6 +1,7 @@
 import { CONSULT_CONCERN_LABELS } from "./lib/consult-concerns";
 import { CONSULT_INTEREST_OPTIONS } from "./lib/consult-procedure-interests";
 import { EAR_PIERCING_VISIT_LENGTH } from "./lib/ear-piercing-booking";
+import { BOTOX_BRAND_CHOICE_ANSWER } from "./lib/botox-brand-choice";
 import { cashCardLabel, cashCardProse, cardPriceLabel, cardQuantityBreakLineCents, formatUsdShort } from "./lib/price";
 
 // Prices: the cash amount is the source; card / online amounts are derived (see lib/price).
@@ -1739,6 +1740,13 @@ export const procedures = [
         question: "Do you offer Botox®?",
         answer:
           "No. We use Xeomin® (incobotulinumtoxinA), a wrinkle relaxer in the same category as Botox®. It is used for the same frown lines, forehead lines, and crow's feet. Units are not interchangeable, so compare the full treatment plan, not a unit price.",
+      },
+      // ubuntumedspa#204 (AEO run r1, 2026-12-14): AI answers to "Botox alternatives near Williamsburg" and to wrinkle
+      // questions that named a toxin brand recommended other clinics. Honest "pick them if / pick us if": rival facts
+      // only as read on each rival's own website that day, dated; no clinical comparison (that would be T2).
+      {
+        question: "Should I choose a clinic in Williamsburg that offers Botox® brand instead?",
+        answer: BOTOX_BRAND_CHOICE_ANSWER,
       },
       {
         question: "What is Xeomin commonly used for?",

@@ -180,7 +180,7 @@ export default async function ProcedurePage(props: { params: Promise<{ slug: str
   // The /procedures/botox page is the Botox-alternative page: it sells the Xeomin item (the clinic does not offer Botox® brand).
   const catalogItem = getCatalogConfigBySlug(("catalogSlug" in procedure && procedure.catalogSlug) || slug);
   const heroImagePath = catalogItem?.imagePath;
-  const heroFacts = heroFactsLine(catalogItem);
+  const heroFacts = heroFactsLine(catalogItem, procedure.slug);
   const heroClinicPhoto = heroImagePath ? clinicPhotoBySrc(heroImagePath) : undefined;
   const publishedAilments = await getPublishedAilmentsForProcedure(procedure.slug);
   const articles = (await getPublishedBlogPosts())
