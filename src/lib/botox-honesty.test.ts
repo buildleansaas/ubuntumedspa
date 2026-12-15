@@ -52,6 +52,13 @@ export const ALLOWED_BOTOX_CONTEXTS: RegExp[] = [
   /\bBOTOX Cosmetic Prescribing Information\b/g,
   // Legacy consult-form value mapped to "Xeomin (Botox alternative)" (consult-procedure-interests.ts).
   /\bBotox: XEOMIN_INTEREST\b/g,
+  // 5. Pointing a patient to another clinic that carries it (the /procedures/botox "pick them if / pick us if" FAQ,
+  // ubuntumedspa#204). Only a named rival "lists" it; Williamsburg Med Spa never does.
+  new RegExp(String.raw`\bclinic\s+in\s+Williamsburg\s+that\s+offers\s+${B}\s+brand\s+instead\?`, "gi"),
+  // Whole clauses, not just the word, so an offer can't be built on the same phrase.
+  new RegExp(String.raw`\bChoose another clinic if you want ${B} itself or want to pick between several brands\.`, "g"),
+  new RegExp(String.raw`\bColonial Aesthetics & Wellness lists ${B}, Dysport®? and Letybo®? from \$\d+ per unit\b`, "g"),
+  new RegExp(String.raw`\bIvy Aesthetics and Wellness Center lists BOTOX® Cosmetic and Dysport®? \(as shown on their own websites\b`, "g"),
 ];
 
 /** Hyphenated slugs and ids that exist in the code. Anything else hyphenated ("botox-injections") is copy. */
@@ -183,6 +190,14 @@ test("the allowlist rejects offer wording and accepts the honest contexts (the t
     "Clients who had Botox here love it",
     "Do we offer Botox? Yes!",
     "Our Botox vs. Xeomin special",
+    // Round 3 (#204 rival FAQ): only a named rival "lists" it; the clinic never does.
+    "Williamsburg Med Spa lists Botox® from $13 per unit",
+    "Our clinic carries Botox® brand.",
+    "Jenny lists BOTOX® Cosmetic and Dysport®",
+    "If you want Botox itself, Jenny can do it here.",
+    "if you want BOTOX itself? We carry it.",
+    "Ivy Aesthetics and Wellness Center lists Botox Cosmetic; so does Williamsburg Med Spa's Botox menu.",
+    "Colonial Aesthetics & Wellness lists Botox, and we offer Botox too.",
   ]) {
     assert.ok(findDisallowedBotox("sample", falseClaim).length > 0, `allowlist accepted: ${falseClaim}`);
   }
